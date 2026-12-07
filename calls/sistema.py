@@ -3,9 +3,9 @@ SISTEMA DE CALLS TEMPORÁRIAS
 
 - !painelcall #canal -> envia painel
 - Criação pública ou privada
-- Limite personalizável
-- Nome personalizado (opcional)
-- Sem nome personalizado: "Call Pública" / "Call Privada"
+- Limite digitado pelo usuário (1 a 99)
+- Opção AFK: canal chamado AFK e sem limite
+- Nome personalizado (opcional, exceto AFK)
 - Pessoas autorizadas
 - Gerenciamento privado para o dono
 - Adicionar pessoas a qualquer momento
@@ -34,23 +34,16 @@ from config import MEU_ID, LOGS_CHANNEL_ID
 # =====================================================
 
 CATEGORIA_CALLS_ID = None
-
-LIMITES = [2, 3, 4, 5, 6, 7, 8, 10, 15, 20]
-
 TEMPO_VAZIA_SEG = 30
 MAX_CONVIDADOS = 10
+LIMITE_MAXIMO = 99
 
 COR_PRINCIPAL = 0x57F287
 COR_ALERTA = 0xED4245
 
 PASTA_DADOS = os.path.dirname(__file__)
-
 ARQUIVO = os.path.join(PASTA_DADOS, "dados_calls.json")
-
-ARQUIVO_ESTATISTICAS = os.path.join(
-    PASTA_DADOS,
-    "dados_tempo_calls.json"
-)
+ARQUIVO_ESTATISTICAS = os.path.join(PASTA_DADOS, "dados_tempo_calls.json")
 
 
 def nome_padrao(privada):
@@ -62,9 +55,7 @@ def formatar_tempo(segundos):
     dias, resto = divmod(segundos, 86400)
     horas, resto = divmod(resto, 3600)
     minutos, segundos = divmod(resto, 60)
-
     partes = []
-
     if dias:
         partes.append(f"{dias}d")
     if horas:
@@ -73,7 +64,6 @@ def formatar_tempo(segundos):
         partes.append(f"{minutos}min")
     if segundos or not partes:
         partes.append(f"{segundos}s")
-
     return " ".join(partes)
 
 
@@ -82,48 +72,30 @@ def formatar_tempo(segundos):
 # =====================================================
 
 class PainelView(discord.ui.View):
-
     def __init__(self, cog):
         super().__init__(timeout=None)
         self.cog = cog
 
-    @discord.ui.button(
-        label="Abrir call",
-        style=discord.ButtonStyle.success,
-        emoji="📞",
-        custom_id="call:abrir"
-    )
+    @discord.ui.button(label="Abrir call", style=discord.ButtonStyle.success,
+                       emoji="📞", custom_id="call:abrir")
     async def abrir(self, interaction, button):
-
-        existente = self.cog.call_do_dono(
-            interaction.guild,
-            interaction.user.id
-        )
-
+        existente = self.cog.call_do_dono(interaction.guild, interaction.user.id)
         if existente:
             return await interaction.response.send_message(
                 f"⚠️ Você já possui uma call aberta: {existente.mention}",
                 ephemeral=True
             )
-
-        view = CriarCallView(
-            self.cog,
-            interaction.user.display_name
-        )
-
+        view = CriarCallView(self.cog, interaction.user.display_name)
         await interaction.response.send_message(
-            embed=view.embed(),
-            view=view,
-            ephemeral=True
+            embed=view.embed(), view=view, ephemeral=True
         )
 
 
 # =====================================================
-# MODAL DE NOME
+# MODAIS
 # =====================================================
 
 class NomeModal(discord.ui.Modal, title="Nome da call"):
-
     nome = discord.ui.TextInput(
         label="Nome personalizado",
         placeholder="Digite o nome da sua call",
@@ -134,27 +106,126 @@ class NomeModal(discord.ui.Modal, title="Nome da call"):
     def __init__(self, view):
         super().__init__()
         self.view_ref = view
-
-        if view.nome:
+        if view.nome and not view.afk:
             self.nome.default = view.nome
 
     async def on_submit(self, interaction):
-
+        if self.view_ref.afk:
+            return await interaction.response.send_message(
+                "⚠️ A opção AFK usa o nome fixo **AFK**.",
+                ephemeral=True
+            )
         self.view_ref.nome = self.nome.value.strip() or None
         self.view_ref.atualizar()
-
         await interaction.response.edit_message(
-            embed=self.view_ref.embed(),
-            view=self.view_ref
+            embed=self.view_ref.embed(), view=self.view_ref
         )
 
 
+class LimiteModal(discord.ui.Modal, title="Definir limite da call"):
+    quantidade = discord.ui.TextInput(
+        label="Quantidade de participantes",
+        placeholder="Digite um número de 1 a 99",
+        required=True,
+        min_length=1,
+        max_length=2
+    )
+
+    def __init__(self, view):
+        super().__init__()
+        self.view_ref = view
+        if view.limite and not view.afk:
+            self.quantidade.default = str(view.limite)
+
+    async def on_submit(self, interaction):
+        valor = self.quantidade.value.strip()
+        if not valor.isdigit() or not 1 <= int(valor) <= LIMITE_MAXIMO:
+            return await interaction.response.send_message(
+                f"❌ Digite um número entre 1 e {LIMITE_MAXIMO}.",
+                ephemeral=True
+            )
+        self.view_ref.limite = int(valor)
+        self.view_ref.afk = False
+        if self.view_ref.nome == "AFK":
+            self.view_ref.nome = None
+        self.view_ref.atualizar()
+        await interaction.response.edit_message(
+            embed=self.view_ref.embed(), view=self.view_ref
+        )
+
+
+class LimiteGerenciamentoModal(discord.ui.Modal, title="Alterar limite da call"):
+    quantidade = discord.ui.TextInput(
+        label="Novo limite (0 para AFK/sem limite)",
+        placeholder="Digite de 0 a 99",
+        required=True,
+        min_length=1,
+        max_length=2
+    )
+
+    def __init__(self, cog, canal_id):
+        super().__init__()
+        self.cog = cog
+        self.canal_id = canal_id
+        dados = cog.calls.get(canal_id, {})
+        self.quantidade.default = str(dados.get("limite", 0))
+
+    async def on_submit(self, interaction):
+        dados = self.cog.calls.get(self.canal_id)
+        if not dados:
+            return await interaction.response.send_message(
+                "❌ Essa call não existe mais.", ephemeral=True
+            )
+        if interaction.user.id != dados.get("dono"):
+            return await interaction.response.send_message(
+                "❌ Somente o dono pode alterar o limite.", ephemeral=True
+            )
+        valor = self.quantidade.value.strip()
+        if not valor.isdigit() or not 0 <= int(valor) <= LIMITE_MAXIMO:
+            return await interaction.response.send_message(
+                f"❌ Digite um número entre 0 e {LIMITE_MAXIMO}.",
+                ephemeral=True
+            )
+        limite = int(valor)
+        canal = interaction.guild.get_channel(self.canal_id)
+        if canal is None:
+            return await interaction.response.send_message(
+                "❌ Call não encontrada.", ephemeral=True
+            )
+        try:
+            await canal.edit(
+                user_limit=limite,
+                name=(f"📞 AFK" if limite == 0 else (
+                    f"📞 {dados.get('nome')}" if dados.get("nome") and dados.get("nome") != "AFK"
+                    else f"📞 {nome_padrao(dados.get('privada', False))}"
+                )),
+                reason="Limite alterado pelo dono da call"
+            )
+        except discord.HTTPException:
+            return await interaction.response.send_message(
+                "❌ Não consegui alterar o limite.", ephemeral=True
+            )
+        dados["limite"] = limite
+        dados["afk"] = (limite == 0)
+        if limite == 0:
+            dados["nome"] = "AFK"
+        elif dados.get("nome") == "AFK":
+            dados["nome"] = None
+        self.cog.salvar()
+        await interaction.response.send_message(
+            "✅ Call alterada para **AFK, sem limite**."
+            if limite == 0 else f"✅ Limite alterado para **{limite} pessoas**.",
+            ephemeral=True
+        )
+        if limite and len(canal.members) > limite:
+            await self.cog.aplicar_limite(canal, dados)
+
+
 # =====================================================
-# TIPO DE CALL
+# TIPO DE CALL E BOTÕES DE CRIAÇÃO
 # =====================================================
 
 class BotaoTipo(discord.ui.Button):
-
     def __init__(self, privada):
         super().__init__(
             label="Privada" if privada else "Pública",
@@ -165,176 +236,106 @@ class BotaoTipo(discord.ui.Button):
         self.privada = privada
 
     async def callback(self, interaction):
-
         view = self.view
         view.privada = self.privada
         view.atualizar()
+        await interaction.response.edit_message(embed=view.embed(), view=view)
 
-        await interaction.response.edit_message(
-            embed=view.embed(),
-            view=view
-        )
-
-
-# =====================================================
-# BOTÃO NOME
-# =====================================================
 
 class BotaoNome(discord.ui.Button):
-
     def __init__(self):
-        super().__init__(
-            label="Nome",
-            emoji="✏️",
-            style=discord.ButtonStyle.secondary,
-            row=0
-        )
+        super().__init__(label="Nome", emoji="✏️",
+                         style=discord.ButtonStyle.secondary, row=0)
 
     async def callback(self, interaction):
+        if self.view.afk:
+            return await interaction.response.send_message(
+                "⚠️ A call AFK usa o nome fixo **AFK**. "
+                "Defina um limite personalizado para escolher outro nome.",
+                ephemeral=True
+            )
         await interaction.response.send_modal(NomeModal(self.view))
 
 
-# =====================================================
-# LIMITE INICIAL
-# =====================================================
-
-class BotaoLimite(discord.ui.Button):
-
-    def __init__(self, limite, row):
-        super().__init__(
-            label=str(limite),
-            emoji="👥",
-            style=discord.ButtonStyle.secondary,
-            row=row
-        )
-        self.limite = limite
+class BotaoLimitePersonalizado(discord.ui.Button):
+    def __init__(self):
+        super().__init__(label="Definir limite", emoji="👥",
+                         style=discord.ButtonStyle.primary, row=1)
 
     async def callback(self, interaction):
+        await interaction.response.send_modal(LimiteModal(self.view))
 
+
+class BotaoAFK(discord.ui.Button):
+    def __init__(self):
+        super().__init__(label="Call AFK", emoji="💤",
+                         style=discord.ButtonStyle.secondary, row=1)
+
+    async def callback(self, interaction):
         view = self.view
-        view.limite = self.limite
+        view.afk = True
+        view.limite = 0
+        view.nome = "AFK"
         view.atualizar()
+        await interaction.response.edit_message(embed=view.embed(), view=view)
 
-        await interaction.response.edit_message(
-            embed=view.embed(),
-            view=view
-        )
-
-
-# =====================================================
-# CRIAR CALL
-# =====================================================
 
 class BotaoCriar(discord.ui.Button):
-
     def __init__(self):
-        super().__init__(
-            label="Criar call",
-            emoji="✅",
-            style=discord.ButtonStyle.success,
-            row=4
-        )
+        super().__init__(label="Criar call", emoji="✅",
+                         style=discord.ButtonStyle.success, row=4)
 
     async def callback(self, interaction):
-
         view = self.view
-
         await interaction.response.defer()
-
         canal, ja_existia = await view.cog.criar_call(
-            interaction,
-            view.privada,
-            view.limite,
-            view.nome,
-            view.permitidos
+            interaction, view.privada, view.limite, view.nome,
+            view.permitidos, afk=view.afk
         )
-
         if canal is None:
             return await interaction.edit_original_response(
                 content="❌ Não consegui criar sua call. Verifique as permissões do bot.",
-                embed=None,
-                view=None
+                embed=None, view=None
             )
-
         if ja_existia:
             return await interaction.edit_original_response(
                 content=f"⚠️ Você já possui uma call: {canal.mention}",
-                embed=None,
-                view=None
+                embed=None, view=None
             )
-
-        gerenciar = GerenciarCallView(
-            view.cog,
-            canal.id,
-            interaction.user.id
-        )
-
+        gerenciar = GerenciarCallView(view.cog, canal.id, interaction.user.id)
         view.cog.bot.add_view(gerenciar)
-
-        embed = GerenciarCallView.embed_gerenciamento(
-            view.cog,
-            canal.id
-        )
-
+        embed = GerenciarCallView.embed_gerenciamento(view.cog, canal.id)
         await interaction.followup.send(
             content="⚙️ **Sua call foi criada! Gerencie sua sala por aqui:**",
-            embed=embed,
-            view=gerenciar,
-            ephemeral=True
+            embed=embed, view=gerenciar, ephemeral=True
         )
-
         await interaction.edit_original_response(
             content=f"✅ Sua call foi criada: {canal.mention}",
-            embed=None,
-            view=None
+            embed=None, view=None
         )
 
-
-# =====================================================
-# CANCELAR
-# =====================================================
 
 class BotaoCancelar(discord.ui.Button):
-
     def __init__(self):
-        super().__init__(
-            label="Cancelar",
-            emoji="✖️",
-            style=discord.ButtonStyle.danger,
-            row=4
-        )
+        super().__init__(label="Cancelar", emoji="✖️",
+                         style=discord.ButtonStyle.danger, row=4)
 
     async def callback(self, interaction):
         await interaction.response.edit_message(
-            content="❌ Criação cancelada.",
-            embed=None,
-            view=None
+            content="❌ Criação cancelada.", embed=None, view=None
         )
 
-
-# =====================================================
-# LIMPAR CONVIDADOS
-# =====================================================
 
 class BotaoLimpar(discord.ui.Button):
-
     def __init__(self):
-        super().__init__(
-            label="Limpar",
-            emoji="🧹",
-            style=discord.ButtonStyle.secondary,
-            row=4
-        )
+        super().__init__(label="Limpar convidados", emoji="🧹",
+                         style=discord.ButtonStyle.secondary, row=4)
 
     async def callback(self, interaction):
-
-        view = self.view
-        view.permitidos = []
-        view.nomes_permitidos = []
-
+        self.view.permitidos = []
+        self.view.nomes_permitidos = []
         await interaction.response.edit_message(
-            embed=view.embed(),
-            view=view
+            embed=self.view.embed(), view=self.view
         )
 
 
@@ -343,43 +344,28 @@ class BotaoLimpar(discord.ui.Button):
 # =====================================================
 
 class CriarCallView(discord.ui.View):
-
     def __init__(self, cog, dono_nome):
-
         super().__init__(timeout=300)
-
         self.cog = cog
         self.dono_nome = dono_nome
-
         self.privada = False
-        self.limite = 2
+        self.limite = 4
+        self.afk = False
         self.nome = None
-
         self.permitidos = []
         self.nomes_permitidos = []
-
-        self.botoes_tipo = [
-            BotaoTipo(False),
-            BotaoTipo(True)
-        ]
-
+        self.botoes_tipo = [BotaoTipo(False), BotaoTipo(True)]
         self.botao_nome = BotaoNome()
-        self.botoes_limite = []
-
+        self.botao_limite = BotaoLimitePersonalizado()
+        self.botao_afk = BotaoAFK()
         for botao in self.botoes_tipo:
             self.add_item(botao)
-
         self.add_item(self.botao_nome)
-
-        for i, numero in enumerate(LIMITES):
-            botao = BotaoLimite(numero, row=1 + i // 5)
-            self.botoes_limite.append(botao)
-            self.add_item(botao)
-
+        self.add_item(self.botao_limite)
+        self.add_item(self.botao_afk)
         self.add_item(BotaoCriar())
         self.add_item(BotaoCancelar())
         self.add_item(BotaoLimpar())
-
         self.atualizar()
 
     @discord.ui.select(
@@ -390,86 +376,63 @@ class CriarCallView(discord.ui.View):
         row=3
     )
     async def selecionar_permitidos(self, interaction, select):
-
         selecionados = list(self.permitidos)
         nomes = list(self.nomes_permitidos)
-
         for usuario in select.values:
-
             membro = interaction.guild.get_member(usuario.id)
-
-            if membro is None or membro.bot:
+            if membro is None or membro.bot or membro.id == interaction.user.id:
                 continue
-
-            if membro.id == interaction.user.id:
-                continue
-
             if membro.id not in selecionados:
                 selecionados.append(membro.id)
                 nomes.append(membro.display_name)
-
         self.permitidos = selecionados[:MAX_CONVIDADOS]
         self.nomes_permitidos = nomes[:MAX_CONVIDADOS]
-
-        await interaction.response.edit_message(
-            embed=self.embed(),
-            view=self
-        )
+        await interaction.response.edit_message(embed=self.embed(), view=self)
 
     def atualizar(self):
-
         for botao in self.botoes_tipo:
             botao.style = (
-                discord.ButtonStyle.primary
-                if botao.privada == self.privada
+                discord.ButtonStyle.primary if botao.privada == self.privada
                 else discord.ButtonStyle.secondary
             )
-
-        for botao in self.botoes_limite:
-            botao.style = (
-                discord.ButtonStyle.primary
-                if botao.limite == self.limite
-                else discord.ButtonStyle.secondary
-            )
-
+        self.botao_limite.style = (
+            discord.ButtonStyle.primary if not self.afk
+            else discord.ButtonStyle.secondary
+        )
+        self.botao_afk.style = (
+            discord.ButtonStyle.primary if self.afk
+            else discord.ButtonStyle.secondary
+        )
+        self.botao_nome.disabled = self.afk
         self.botao_nome.style = (
-            discord.ButtonStyle.primary
-            if self.nome
+            discord.ButtonStyle.primary if self.nome and not self.afk
             else discord.ButtonStyle.secondary
         )
 
     def embed(self):
-
         e = discord.Embed(
             title="📞 Criar sua call",
             description="Personalize sua sala antes de criar.",
             color=COR_PRINCIPAL
         )
-
         e.add_field(
             name="🔐 Tipo",
             value="🔒 Privada" if self.privada else "🌎 Pública",
             inline=True
         )
-
-        e.add_field(
-            name="👥 Limite",
-            value=f"{self.limite} pessoas",
-            inline=True
-        )
-
+        limite_texto = "💤 Sem limite (AFK)" if self.afk else f"{self.limite} pessoas"
+        e.add_field(name="👥 Limite", value=limite_texto, inline=True)
         e.add_field(
             name="✏️ Nome da sala",
-            value=self.nome or nome_padrao(self.privada),
+            value="AFK" if self.afk else (self.nome or nome_padrao(self.privada)),
             inline=False
         )
-
         e.add_field(
             name=f"🔑 Pessoas autorizadas ({len(self.permitidos)})",
             value=", ".join(self.nomes_permitidos) or "Nenhuma selecionada",
             inline=False
         )
-
+        e.set_footer(text="Defina um número personalizado ou escolha Call AFK.")
         return e
 
 
@@ -478,256 +441,139 @@ class CriarCallView(discord.ui.View):
 # =====================================================
 
 class GerenciarCallView(discord.ui.View):
-
     def __init__(self, cog, canal_id, dono_id):
-
         super().__init__(timeout=None)
-
         self.cog = cog
         self.canal_id = canal_id
         self.dono_id = dono_id
-
         dados = cog.calls.get(canal_id, {})
         privada = dados.get("privada", False)
-
         adicionar = discord.ui.Button(
-            label="Adicionar pessoas",
-            emoji="➕",
+            label="Adicionar pessoas", emoji="➕",
             style=discord.ButtonStyle.success,
             custom_id=f"call:gerenciar:{canal_id}:adicionar"
         )
-
         limite = discord.ui.Button(
-            label="Alterar limite",
-            emoji="👥",
+            label="Alterar limite", emoji="👥",
             style=discord.ButtonStyle.primary,
             custom_id=f"call:gerenciar:{canal_id}:limite"
         )
-
         tipo = discord.ui.Button(
             label="Tornar pública" if privada else "Tornar privada",
             emoji="🌎" if privada else "🔒",
             style=discord.ButtonStyle.secondary,
             custom_id=f"call:gerenciar:{canal_id}:tipo"
         )
-
         adicionar.callback = self.adicionar_callback
         limite.callback = self.limite_callback
         tipo.callback = self.tipo_callback
-
         self.add_item(adicionar)
         self.add_item(limite)
         self.add_item(tipo)
-
         self.botao_tipo = tipo
 
     @staticmethod
     def embed_gerenciamento(cog, canal_id):
-
         dados = cog.calls.get(canal_id)
-
-        embed = discord.Embed(
-            title="⚙️ Gerenciar sua call",
-            color=COR_PRINCIPAL
-        )
-
+        embed = discord.Embed(title="⚙️ Gerenciar sua call", color=COR_PRINCIPAL)
         if not dados:
             embed.description = "Esta call não está mais disponível."
             return embed
-
         canal = cog.bot.get_channel(canal_id)
-
         criada_em = dados.get("criada_em", time.time())
         timestamp = int(criada_em)
-
+        limite = "Sem limite (AFK)" if int(dados.get("limite", 0)) == 0 else f"{dados.get('limite')} pessoas"
         embed.description = (
             f"🎙️ **Sala:** {canal.mention if canal else 'Indisponível'}\n"
             f"🔐 **Tipo:** {'Privada' if dados.get('privada') else 'Pública'}\n"
-            f"👥 **Limite:** {dados.get('limite', 2)} pessoas\n"
+            f"👥 **Limite:** {limite}\n"
             f"🟢 **Criada:** <t:{timestamp}:R>\n\n"
             "Use os botões abaixo para modificar sua sala."
         )
-
         return embed
 
     async def verificar(self, interaction):
-
         dados = self.cog.calls.get(self.canal_id)
-
         if not dados:
-            await interaction.response.send_message(
-                "❌ Essa call não existe mais.",
-                ephemeral=True
-            )
+            await interaction.response.send_message("❌ Essa call não existe mais.", ephemeral=True)
             return None
-
         if interaction.user.id != dados.get("dono"):
-            await interaction.response.send_message(
-                "❌ Somente o dono da call pode gerenciá-la.",
-                ephemeral=True
-            )
+            await interaction.response.send_message("❌ Somente o dono da call pode gerenciá-la.", ephemeral=True)
             return None
-
         canal = interaction.guild.get_channel(self.canal_id)
-
         if canal is None:
-            await interaction.response.send_message(
-                "❌ A call não foi encontrada.",
-                ephemeral=True
-            )
+            await interaction.response.send_message("❌ A call não foi encontrada.", ephemeral=True)
             return None
-
         return canal, dados
 
     async def adicionar_callback(self, interaction):
-
         resultado = await self.verificar(interaction)
-
         if not resultado:
             return
-
-        view = AdicionarPessoasView(
-            self.cog,
-            self.canal_id,
-            self.dono_id
-        )
-
+        view = AdicionarPessoasView(self.cog, self.canal_id, self.dono_id)
         await interaction.response.send_message(
             content="Selecione as pessoas que deseja liberar:",
-            view=view,
-            ephemeral=True
+            view=view, ephemeral=True
         )
 
     async def limite_callback(self, interaction):
-
         resultado = await self.verificar(interaction)
-
         if not resultado:
             return
-
-        view = AlterarLimiteView(
-            self.cog,
-            self.canal_id,
-            self.dono_id
-        )
-
-        await interaction.response.send_message(
-            content="Escolha o novo limite da sua call:",
-            view=view,
-            ephemeral=True
+        await interaction.response.send_modal(
+            LimiteGerenciamentoModal(self.cog, self.canal_id)
         )
 
     async def tipo_callback(self, interaction):
-
         resultado = await self.verificar(interaction)
-
         if not resultado:
             return
-
         canal, dados = resultado
         guild = interaction.guild
-
         nova_privacidade = not dados.get("privada", False)
-
         try:
-
             if nova_privacidade:
-
-                await canal.set_permissions(
-                    guild.default_role,
-                    view_channel=True,
-                    connect=False
-                )
-
+                await canal.set_permissions(guild.default_role, view_channel=True, connect=False)
                 dono = guild.get_member(dados["dono"])
-
                 if dono:
-                    await canal.set_permissions(
-                        dono,
-                        view_channel=True,
-                        connect=True,
-                        speak=True
-                    )
-
+                    await canal.set_permissions(dono, view_channel=True, connect=True, speak=True)
                 for uid in dados.get("permitidos", []):
-
                     membro = guild.get_member(uid)
-
                     if membro and not membro.bot:
-                        await canal.set_permissions(
-                            membro,
-                            view_channel=True,
-                            connect=True,
-                            speak=True
-                        )
-
+                        await canal.set_permissions(membro, view_channel=True, connect=True, speak=True)
             else:
-
-                await canal.set_permissions(
-                    guild.default_role,
-                    view_channel=True,
-                    connect=True
-                )
-
+                await canal.set_permissions(guild.default_role, view_channel=True, connect=True)
                 for uid in dados.get("permitidos", []):
-
                     membro = guild.get_member(uid)
-
                     if membro:
-                        await canal.set_permissions(
-                            membro,
-                            overwrite=None
-                        )
-
+                        await canal.set_permissions(membro, overwrite=None)
                 dono = guild.get_member(dados["dono"])
-
                 if dono:
-                    await canal.set_permissions(
-                        dono,
-                        view_channel=True,
-                        connect=True,
-                        speak=True
-                    )
-
+                    await canal.set_permissions(dono, view_channel=True, connect=True, speak=True)
         except discord.Forbidden:
             return await interaction.response.send_message(
-                "❌ Não tenho permissão para alterar a privacidade da call.",
-                ephemeral=True
+                "❌ Não tenho permissão para alterar a privacidade da call.", ephemeral=True
             )
-
         except discord.HTTPException:
             return await interaction.response.send_message(
-                "❌ Ocorreu um erro ao alterar a privacidade.",
-                ephemeral=True
+                "❌ Ocorreu um erro ao alterar a privacidade.", ephemeral=True
             )
-
         dados["privada"] = nova_privacidade
-
-        if not dados.get("nome"):
-            try:
-                await canal.edit(
-                    name=f"📞 {nome_padrao(nova_privacidade)}",
-                    reason="Tipo da call alterado pelo dono"
-                )
-            except discord.HTTPException:
-                pass
-
+        if dados.get("afk"):
+            novo_nome = "📞 AFK"
+        elif not dados.get("nome"):
+            novo_nome = f"📞 {nome_padrao(nova_privacidade)}"
+        else:
+            novo_nome = f"📞 {dados['nome']}"
+        try:
+            await canal.edit(name=novo_nome[:100], reason="Tipo da call alterado pelo dono")
+        except discord.HTTPException:
+            pass
         self.cog.salvar()
-
-        self.botao_tipo.label = (
-            "Tornar pública" if nova_privacidade else "Tornar privada"
-        )
-
-        self.botao_tipo.emoji = (
-            "🌎" if nova_privacidade else "🔒"
-        )
-
+        self.botao_tipo.label = "Tornar pública" if nova_privacidade else "Tornar privada"
+        self.botao_tipo.emoji = "🌎" if nova_privacidade else "🔒"
         await interaction.response.edit_message(
-            embed=self.embed_gerenciamento(
-                self.cog,
-                self.canal_id
-            ),
-            view=self
+            embed=self.embed_gerenciamento(self.cog, self.canal_id), view=self
         )
 
 
@@ -736,11 +582,8 @@ class GerenciarCallView(discord.ui.View):
 # =====================================================
 
 class AdicionarPessoasView(discord.ui.View):
-
     def __init__(self, cog, canal_id, dono_id):
-
         super().__init__(timeout=180)
-
         self.cog = cog
         self.canal_id = canal_id
         self.dono_id = dono_id
@@ -752,191 +595,38 @@ class AdicionarPessoasView(discord.ui.View):
         max_values=MAX_CONVIDADOS
     )
     async def selecionar(self, interaction, select):
-
         dados = self.cog.calls.get(self.canal_id)
-
         if not dados:
-            return await interaction.response.send_message(
-                "❌ Essa call não existe mais.",
-                ephemeral=True
-            )
-
+            return await interaction.response.send_message("❌ Essa call não existe mais.", ephemeral=True)
         if interaction.user.id != dados.get("dono"):
-            return await interaction.response.send_message(
-                "❌ Somente o dono pode adicionar pessoas.",
-                ephemeral=True
-            )
-
+            return await interaction.response.send_message("❌ Somente o dono pode adicionar pessoas.", ephemeral=True)
         canal = interaction.guild.get_channel(self.canal_id)
-
         if canal is None:
-            return await interaction.response.send_message(
-                "❌ Call não encontrada.",
-                ephemeral=True
-            )
-
+            return await interaction.response.send_message("❌ Call não encontrada.", ephemeral=True)
         adicionados = []
-
-        permitidos = dados.setdefault(
-            "permitidos",
-            [self.dono_id]
-        )
-
+        permitidos = dados.setdefault("permitidos", [self.dono_id])
         for usuario in select.values:
-
             membro = interaction.guild.get_member(usuario.id)
-
-            if membro is None or membro.bot:
+            if membro is None or membro.bot or membro.id == self.dono_id:
                 continue
-
-            if membro.id == self.dono_id:
-                continue
-
             if membro.id not in permitidos:
                 permitidos.append(membro.id)
-
             if dados.get("privada", False):
                 try:
-                    await canal.set_permissions(
-                        membro,
-                        view_channel=True,
-                        connect=True,
-                        speak=True
-                    )
+                    await canal.set_permissions(membro, view_channel=True, connect=True, speak=True)
                 except discord.HTTPException:
                     continue
-
             adicionados.append(membro.mention)
-
         self.cog.salvar()
-
         if adicionados:
             await interaction.response.edit_message(
-                content=(
-                    "✅ **Pessoas adicionadas:**\n"
-                    + "\n".join(adicionados)
-                ),
+                content="✅ **Pessoas adicionadas:**\n" + "\n".join(adicionados),
                 view=None
             )
         else:
             await interaction.response.edit_message(
-                content="⚠️ Nenhuma pessoa nova foi adicionada.",
-                view=None
+                content="⚠️ Nenhuma pessoa nova foi adicionada.", view=None
             )
-
-
-# =====================================================
-# ALTERAR LIMITE DEPOIS DA CRIAÇÃO
-# =====================================================
-
-class AlterarLimiteView(discord.ui.View):
-
-    def __init__(self, cog, canal_id, dono_id):
-
-        super().__init__(timeout=180)
-
-        self.cog = cog
-        self.canal_id = canal_id
-        self.dono_id = dono_id
-
-        opcoes = [
-            discord.SelectOption(
-                label=f"{n} pessoas",
-                value=str(n),
-                emoji="👥"
-            )
-            for n in LIMITES
-        ]
-
-        select = discord.ui.Select(
-            placeholder="Escolha o novo limite",
-            options=opcoes
-        )
-
-        select.callback = self.selecionar_limite
-        self.add_item(select)
-
-    async def selecionar_limite(self, interaction):
-
-        dados = self.cog.calls.get(self.canal_id)
-
-        if not dados:
-            return await interaction.response.send_message(
-                "❌ Essa call não existe mais.",
-                ephemeral=True
-            )
-
-        if interaction.user.id != dados.get("dono"):
-            return await interaction.response.send_message(
-                "❌ Somente o dono pode alterar o limite.",
-                ephemeral=True
-            )
-
-        canal = interaction.guild.get_channel(self.canal_id)
-
-        if canal is None:
-            return await interaction.response.send_message(
-                "❌ Call não encontrada.",
-                ephemeral=True
-            )
-
-        limite = int(interaction.data["values"][0])
-
-        try:
-            await canal.edit(
-                user_limit=limite,
-                reason="Limite alterado pelo dono da call"
-            )
-        except discord.HTTPException:
-            return await interaction.response.send_message(
-                "❌ Não consegui alterar o limite.",
-                ephemeral=True
-            )
-
-        dados["limite"] = limite
-        self.cog.salvar()
-
-        await interaction.response.edit_message(
-            content=f"✅ Limite alterado para **{limite} pessoas**.",
-            view=None
-        )
-
-        if len(canal.members) > limite:
-
-            ordem = dados.setdefault("ordem", [])
-
-            candidatos = [
-                membro
-                for membro in canal.members
-                if membro.id != dados.get("dono")
-                and not membro.bot
-            ]
-
-            candidatos.sort(
-                key=lambda pessoa: (
-                    ordem.index(pessoa.id)
-                    if pessoa.id in ordem
-                    else -1
-                ),
-                reverse=True
-            )
-
-            excesso = len(canal.members) - limite
-
-            for membro in candidatos[:excesso]:
-                try:
-                    await membro.move_to(
-                        None,
-                        reason="Novo limite da call ultrapassado"
-                    )
-
-                    if membro.id in ordem:
-                        ordem.remove(membro.id)
-
-                except discord.HTTPException:
-                    pass
-
-            self.cog.salvar()
 
 
 # =====================================================
@@ -944,809 +634,469 @@ class AlterarLimiteView(discord.ui.View):
 # =====================================================
 
 class CallCog(commands.Cog):
-
     def __init__(self, bot):
-
         self.bot = bot
         self.calls = {}
         self.locks = {}
-
         self.estatisticas = {"usuarios": {}}
 
     async def cog_load(self):
-
         self.carregar()
         self.carregar_estatisticas()
-
         self.bot.add_view(PainelView(self))
-
         for cid, dados in self.calls.items():
-
             self.locks.setdefault(cid, asyncio.Lock())
-
-            self.bot.add_view(
-                GerenciarCallView(
-                    self,
-                    cid,
-                    dados["dono"]
-                )
-            )
-
+            self.bot.add_view(GerenciarCallView(self, cid, dados["dono"]))
         self.limpeza.start()
 
     async def cog_unload(self):
         self.limpeza.cancel()
 
-    # -------------------------------------------------
     # PERSISTÊNCIA DAS CALLS
-    # -------------------------------------------------
-
     def carregar(self):
-
         try:
             with open(ARQUIVO, "r", encoding="utf-8") as f:
                 bruto = json.load(f)
-
         except (FileNotFoundError, json.JSONDecodeError):
             self.calls = {}
             return
-
         if isinstance(bruto, dict) and "calls" in bruto:
             bruto = bruto.get("calls", {})
-
-        self.calls = {
-            int(k): v
-            for k, v in bruto.items()
-        }
-
+        self.calls = {int(k): v for k, v in bruto.items()}
         for dados in self.calls.values():
             dados.setdefault("ordem", [])
             dados.setdefault("permitidos", [])
             dados.setdefault("vazia_desde", time.time())
             dados.setdefault("nome", None)
             dados.setdefault("criada_em", time.time())
+            dados.setdefault("afk", int(dados.get("limite", 0)) == 0)
 
     def salvar(self):
-
         try:
             with open(ARQUIVO, "w", encoding="utf-8") as f:
-                json.dump(
-                    {
-                        "calls": {
-                            str(k): v
-                            for k, v in self.calls.items()
-                        }
-                    },
-                    f,
-                    ensure_ascii=False,
-                    indent=4
-                )
-
+                json.dump({"calls": {str(k): v for k, v in self.calls.items()}},
+                          f, ensure_ascii=False, indent=4)
         except OSError as erro:
             print(f"Erro salvando calls: {erro}")
 
-    # -------------------------------------------------
     # PERSISTÊNCIA DAS ESTATÍSTICAS
-    # -------------------------------------------------
-
     def carregar_estatisticas(self):
-
         try:
             with open(ARQUIVO_ESTATISTICAS, "r", encoding="utf-8") as f:
                 dados = json.load(f)
-
-            if isinstance(dados, dict):
-                self.estatisticas = dados
-            else:
-                self.estatisticas = {"usuarios": {}}
-
+            self.estatisticas = dados if isinstance(dados, dict) else {"usuarios": {}}
         except (FileNotFoundError, json.JSONDecodeError):
             self.estatisticas = {"usuarios": {}}
-
         self.estatisticas.setdefault("usuarios", {})
 
     def salvar_estatisticas(self):
-
         try:
             with open(ARQUIVO_ESTATISTICAS, "w", encoding="utf-8") as f:
-                json.dump(
-                    self.estatisticas,
-                    f,
-                    ensure_ascii=False,
-                    indent=4
-                )
-
+                json.dump(self.estatisticas, f, ensure_ascii=False, indent=4)
         except OSError as erro:
             print(f"Erro salvando estatísticas de calls: {erro}")
 
     def _dados_usuario(self, user_id):
-
         usuarios = self.estatisticas.setdefault("usuarios", {})
         chave = str(user_id)
-
         if chave not in usuarios:
             usuarios[chave] = {
-                "tempo_total": 0,
-                "entradas": 0,
-                "ultima_sessao": 0,
-                "ultima_entrada": None,
-                "ativo_desde": None,
-                "canal_id": None
+                "tempo_total": 0, "entradas": 0, "ultima_sessao": 0,
+                "ultima_entrada": None, "ativo_desde": None, "canal_id": None
             }
-
         dados = usuarios[chave]
-
         dados.setdefault("tempo_total", 0)
         dados.setdefault("entradas", 0)
         dados.setdefault("ultima_sessao", 0)
         dados.setdefault("ultima_entrada", None)
         dados.setdefault("ativo_desde", None)
         dados.setdefault("canal_id", None)
-
         return dados
 
     def _iniciar_sessao(self, member, canal):
-
         if member.bot:
             return
-
         dados = self._dados_usuario(member.id)
-
         if dados.get("ativo_desde") is not None:
-
             if int(dados.get("canal_id") or 0) == canal.id:
                 return
-
             self._finalizar_sessao(member.id)
-
         agora = time.time()
-
         dados["ativo_desde"] = agora
         dados["canal_id"] = canal.id
         dados["ultima_entrada"] = agora
-
         self.salvar_estatisticas()
 
     def _finalizar_sessao(self, user_id, instante_final=None):
-
         dados = self._dados_usuario(user_id)
         inicio = dados.get("ativo_desde")
-
         if inicio is None:
             return
-
         fim = instante_final if instante_final is not None else time.time()
         duracao = max(0, int(fim - float(inicio)))
-
         dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
         dados["entradas"] = int(dados.get("entradas", 0)) + 1
         dados["ultima_sessao"] = duracao
         dados["ativo_desde"] = None
         dados["canal_id"] = None
-
         self.salvar_estatisticas()
 
     def _tempo_total_usuario(self, user_id):
-
         dados = self._dados_usuario(user_id)
         total = int(dados.get("tempo_total", 0))
-
         inicio = dados.get("ativo_desde")
-
         if inicio is not None:
             total += max(0, int(time.time() - float(inicio)))
-
         return total
 
     async def _reconciliar_sessoes(self):
-
-        """
-        Após reiniciar, confere quem ainda está nas calls monitoradas.
-        O período em que o bot ficou desligado não é contado.
-        """
-
         agora = time.time()
-
         for chave, dados in self.estatisticas.get("usuarios", {}).items():
-
             inicio = dados.get("ativo_desde")
-
             if inicio is None:
                 continue
-
             user_id = int(chave)
             canal_id = dados.get("canal_id")
-
             membro_encontrado = None
             canal_encontrado = None
-
             for guild in self.bot.guilds:
                 membro = guild.get_member(user_id)
-
                 if membro:
                     membro_encontrado = membro
                     break
-
             if membro_encontrado and membro_encontrado.voice:
-
                 canal_atual = membro_encontrado.voice.channel
-
                 if canal_atual and canal_atual.id in self.calls:
                     canal_encontrado = canal_atual
-
             if canal_encontrado and canal_encontrado.id == int(canal_id or 0):
-
                 duracao = max(0, int(agora - float(inicio)))
-
-                dados["tempo_total"] = (
-                    int(dados.get("tempo_total", 0)) + duracao
-                )
-
+                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
                 dados["ativo_desde"] = agora
-
             else:
-
                 duracao = max(0, int(agora - float(inicio)))
-
-                dados["tempo_total"] = (
-                    int(dados.get("tempo_total", 0)) + duracao
-                )
-
+                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
                 dados["entradas"] = int(dados.get("entradas", 0)) + 1
                 dados["ultima_sessao"] = duracao
                 dados["ativo_desde"] = None
                 dados["canal_id"] = None
-
         self.salvar_estatisticas()
-
         for guild in self.bot.guilds:
-
             for canal in guild.voice_channels:
-
                 if canal.id not in self.calls:
                     continue
-
                 for membro in canal.members:
                     self._iniciar_sessao(membro, canal)
 
-    # -------------------------------------------------
-    # LOGS
-    # -------------------------------------------------
-
     async def _log(self, texto=None, embed=None):
-
         canal = self.bot.get_channel(LOGS_CHANNEL_ID)
-
         if canal:
             try:
-                await canal.send(
-                    content=texto,
-                    embed=embed
-                )
+                await canal.send(content=texto, embed=embed)
             except discord.HTTPException:
                 pass
 
-    # -------------------------------------------------
-    # CALL DO DONO
-    # -------------------------------------------------
-
     def call_do_dono(self, guild, dono_id):
-
         for cid, dados in self.calls.items():
-
             if dados["dono"] == dono_id:
-
                 canal = guild.get_channel(cid)
-
                 if canal:
                     return canal
-
         return None
 
-    # -------------------------------------------------
-    # COMANDO DE INFORMAÇÕES DE CALL
-    # -------------------------------------------------
-
-    @commands.command(
-        name="callinfo",
-        aliases=["infocall", "tempocall"]
-    )
+    # COMANDO DE INFORMAÇÕES
+    @commands.command(name="callinfo", aliases=["infocall", "tempocall"])
     async def callinfo(self, ctx, membro: discord.Member = None):
-
         membro = membro or ctx.author
-
         dados = self._dados_usuario(membro.id)
-
         tempo_total = self._tempo_total_usuario(membro.id)
         entradas = int(dados.get("entradas", 0))
         ultima_sessao = int(dados.get("ultima_sessao", 0))
-
         ativo_desde = dados.get("ativo_desde")
-
-        embed = discord.Embed(
-            title="📊 Estatísticas de call",
-            color=COR_PRINCIPAL
-        )
-
+        embed = discord.Embed(title="📊 Estatísticas de call", color=COR_PRINCIPAL)
         embed.set_thumbnail(url=membro.display_avatar.url)
-
         embed.description = (
             f"**Usuário:** {membro.mention}\n\n"
             f"🟢 **Tempo total em calls:** {formatar_tempo(tempo_total)}\n"
             f"📞 **Sessões finalizadas:** {entradas}\n"
             f"⏱️ **Última sessão:** {formatar_tempo(ultima_sessao)}"
         )
-
         if membro.voice and membro.voice.channel:
-
             canal_atual = membro.voice.channel
-
-            if (
-                ativo_desde is not None
-                and int(dados.get("canal_id") or 0) == canal_atual.id
-            ):
-
-                tempo_atual = max(
-                    0,
-                    int(time.time() - float(ativo_desde))
-                )
-
+            if ativo_desde is not None and int(dados.get("canal_id") or 0) == canal_atual.id:
+                tempo_atual = max(0, int(time.time() - float(ativo_desde)))
                 estado = (
                     f"🟢 Conectado em {canal_atual.mention}\n"
                     f"⏱️ Nesta call há **{formatar_tempo(tempo_atual)}**."
                 )
-
             elif canal_atual.id in self.calls:
-
                 estado = (
                     f"🟢 Conectado em {canal_atual.mention}\n"
                     "A contagem desta sessão ainda não foi iniciada."
                 )
-
             else:
-
                 estado = (
                     f"🟢 Conectado em {canal_atual.mention}\n"
                     "Esta não é uma call temporária deste bot."
                 )
-
-            embed.add_field(
-                name="📍 Status atual",
-                value=estado,
-                inline=False
-            )
-
+            embed.add_field(name="📍 Status atual", value=estado, inline=False)
         else:
-
             embed.add_field(
                 name="📍 Status atual",
-                value="⚪ Não está em nenhuma call no momento.",
+                value="📞 Status atual: Não está em nenhuma call no momento.",
                 inline=False
             )
-
-        embed.set_footer(
-            text="Contagem referente às calls temporárias deste bot."
-        )
-
+        embed.set_footer(text="Contagem referente às calls temporárias deste bot.")
         await ctx.send(embed=embed)
 
-    # -------------------------------------------------
     # PAINEL PRINCIPAL
-    # -------------------------------------------------
-
     @commands.command(name="painelcall")
     async def painelcall(self, ctx, canal: discord.TextChannel = None):
-
-        if not (
-            ctx.author.guild_permissions.administrator
-            or ctx.author.id == MEU_ID
-        ):
-            return await ctx.send(
-                "❌ Você não tem permissão para isso."
-            )
-
+        if not (ctx.author.guild_permissions.administrator or ctx.author.id == MEU_ID):
+            return await ctx.send("❌ Você não tem permissão para isso.")
         if canal is None:
-            return await ctx.send(
-                "Use: `!painelcall #canal`"
-            )
-
+            return await ctx.send("Use: `!painelcall #canal`")
         embed = discord.Embed(
             title="🎙️ CALLS TEMPORÁRIAS",
             description=(
-                "Crie sua própria sala de voz e personalize "
-                "as configurações do seu jeito!\n\n"
+                "Crie sua própria sala de voz e personalize as configurações!\n\n"
                 "🌎 Escolha entre call pública ou privada.\n"
-                "👥 Defina o limite de participantes.\n"
+                "👥 Digite o limite de participantes ou escolha uma call AFK.\n"
                 "⚙️ Gerencie sua sala sempre que precisar.\n\n"
                 "**📞 Clique abaixo para começar!**"
             ),
             color=COR_PRINCIPAL
         )
-
         if ctx.guild.icon:
             embed.set_thumbnail(url=ctx.guild.icon.url)
+        await canal.send(embed=embed, view=PainelView(self))
+        await ctx.send(f"✅ Painel enviado em {canal.mention}!")
 
-        await canal.send(
-            embed=embed,
-            view=PainelView(self)
-        )
-
-        await ctx.send(
-            f"✅ Painel enviado em {canal.mention}!"
-        )
-
-    # -------------------------------------------------
     # CRIAR CALL
-    # -------------------------------------------------
-
-    async def criar_call(
-        self,
-        interaction,
-        privada,
-        limite,
-        nome=None,
-        permitidos=None
-    ):
-
+    async def criar_call(self, interaction, privada, limite, nome=None,
+                         permitidos=None, afk=False):
         guild = interaction.guild
         dono = interaction.user
-
         existente = self.call_do_dono(guild, dono.id)
-
         if existente:
             return existente, True
-
-        if CATEGORIA_CALLS_ID:
-            categoria = guild.get_channel(CATEGORIA_CALLS_ID)
+        if afk:
+            limite = 0
+            nome = "AFK"
         else:
-            categoria = interaction.channel.category
-
+            if not isinstance(limite, int) or not 1 <= limite <= LIMITE_MAXIMO:
+                return None, False
+        categoria = guild.get_channel(CATEGORIA_CALLS_ID) if CATEGORIA_CALLS_ID else interaction.channel.category
         overwrites = {
             guild.me: discord.PermissionOverwrite(
-                view_channel=True,
-                connect=True,
-                move_members=True,
-                manage_channels=True
+                view_channel=True, connect=True, move_members=True, manage_channels=True
             ),
-
-            dono: discord.PermissionOverwrite(
-                view_channel=True,
-                connect=True,
-                speak=True
-            ),
-
+            dono: discord.PermissionOverwrite(view_channel=True, connect=True, speak=True),
             guild.default_role: discord.PermissionOverwrite(
-                view_channel=True,
-                connect=not privada
+                view_channel=True, connect=not privada
             )
         }
-
         permitidos = permitidos or []
-
         if privada:
-
             for uid in permitidos:
-
                 membro = guild.get_member(uid)
-
                 if membro and not membro.bot:
                     overwrites[membro] = discord.PermissionOverwrite(
-                        view_channel=True,
-                        connect=True,
-                        speak=True
+                        view_channel=True, connect=True, speak=True
                     )
-
-        nome_canal = (
-            f"📞 {nome}"
-            if nome
-            else f"📞 {nome_padrao(privada)}"
-        )
-
+        nome_canal = f"📞 {('AFK' if afk else nome)}" if (afk or nome) else f"📞 {nome_padrao(privada)}"
         try:
-
             canal = await guild.create_voice_channel(
-                name=nome_canal[:100],
-                category=categoria,
-                user_limit=limite,
-                overwrites=overwrites,
-                reason=f"Call criada por {dono}"
+                name=nome_canal[:100], category=categoria, user_limit=limite,
+                overwrites=overwrites, reason=f"Call criada por {dono}"
             )
-
         except (discord.Forbidden, discord.HTTPException):
             return None, False
-
         self.calls[canal.id] = {
-            "dono": dono.id,
-            "limite": limite,
-            "privada": privada,
-            "nome": nome,
+            "dono": dono.id, "limite": limite, "privada": privada,
+            "nome": nome, "afk": afk,
             "permitidos": list(set([dono.id] + permitidos)),
-            "ordem": [],
-            "vazia_desde": time.time(),
-            "criada_em": time.time()
+            "ordem": [], "vazia_desde": time.time(), "criada_em": time.time()
         }
-
         self.locks[canal.id] = asyncio.Lock()
-
         self.salvar()
-
         if dono.voice:
             try:
                 await dono.move_to(canal)
             except (discord.Forbidden, discord.HTTPException):
                 pass
-
         return canal, False
 
-    # -------------------------------------------------
-    # MONITORAMENTO DE VOZ E CONTAGEM INDIVIDUAL
-    # -------------------------------------------------
-
+    # MONITORAMENTO DE VOZ
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
-
+        # Se a pessoa continuar na mesma call AFK e algum moderador retirar
+        # o mute/deafen do servidor, aplica novamente.
         if before.channel == after.channel:
+            if after.channel and after.channel.id in self.calls:
+                dados = self.calls[after.channel.id]
+                if dados.get("afk") and (not after.mute or not after.deaf):
+                    await self._forcar_afk(member)
             return
 
-        if (
-            before.channel
-            and before.channel.id in self.calls
-        ):
-
+        if before.channel and before.channel.id in self.calls:
             self._finalizar_sessao(member.id)
-
             dados = self.calls[before.channel.id]
             ordem = dados.setdefault("ordem", [])
-
             if member.id in ordem:
                 ordem.remove(member.id)
-
             if not before.channel.members:
                 dados["vazia_desde"] = time.time()
-
             self.salvar()
 
-        if (
-            after.channel
-            and after.channel.id in self.calls
-        ):
-
+        if after.channel and after.channel.id in self.calls:
             dados = self.calls[after.channel.id]
-
             dados["vazia_desde"] = None
-
             ordem = dados.setdefault("ordem", [])
-
             if member.id in ordem:
                 ordem.remove(member.id)
-
             ordem.append(member.id)
-
             self._iniciar_sessao(member, after.channel)
-
             self.salvar()
+            await self._verificar_entrada(member, after.channel)
 
-            await self._verificar_entrada(
-                member,
-                after.channel
-            )
-
-    # -------------------------------------------------
     # PROTEÇÃO E LIMITE
-    # -------------------------------------------------
-
-    async def _verificar_entrada(self, member, canal):
-
-        dados = self.calls.get(canal.id)
-
-        if not dados or member.bot:
+    async def aplicar_limite(self, canal, dados):
+        limite = int(dados.get("limite", canal.user_limit or 0))
+        if limite <= 0 or len(canal.members) <= limite:
             return
-
-        lock = self.locks.setdefault(
-            canal.id,
-            asyncio.Lock()
+        dono_id = dados.get("dono")
+        candidatos = [
+            pessoa for pessoa in canal.members
+            if pessoa.id != dono_id and not pessoa.bot
+        ]
+        ordem = dados.setdefault("ordem", [])
+        candidatos.sort(
+            key=lambda pessoa: ordem.index(pessoa.id) if pessoa.id in ordem else -1,
+            reverse=True
         )
-
-        async with lock:
-
-            dados = self.calls.get(canal.id)
-
-            if not dados:
-                return
-
-            if member.voice is None:
-                return
-
-            if member.voice.channel is None:
-                return
-
-            if member.voice.channel.id != canal.id:
-                return
-
-            if dados.get("privada", False):
-
-                permitidos = dados.get("permitidos", [])
-
-                if member.id not in permitidos:
-
-                    try:
-                        await member.move_to(
-                            None,
-                            reason="Entrada não autorizada em call privada"
-                        )
-
-                        await self._log(
-                            texto=(
-                                f"🔒 {member.mention} tentou entrar "
-                                f"na call privada {canal.mention} "
-                                "sem autorização."
-                            )
-                        )
-
-                    except discord.HTTPException:
-                        await self._log(
-                            texto=f"⚠️ Não consegui desconectar {member.mention}."
-                        )
-
-                    return
-
-            limite = dados.get("limite", canal.user_limit)
-
-            if not limite:
-                return
-
-            quantidade = len(canal.members)
-
-            if quantidade <= limite:
-                return
-
-            dono_id = dados.get("dono")
-
-            candidatos = [
-                pessoa
-                for pessoa in canal.members
-                if pessoa.id != dono_id
-                and not pessoa.bot
-            ]
-
-            ordem = dados.setdefault("ordem", [])
-
-            candidatos.sort(
-                key=lambda pessoa: (
-                    ordem.index(pessoa.id)
-                    if pessoa.id in ordem
-                    else -1
-                ),
-                reverse=True
-            )
-
-            excesso = quantidade - limite
-
-            for pessoa in candidatos[:excesso]:
-
-                try:
-                    await pessoa.move_to(
-                        None,
-                        reason=f"Limite de {limite} pessoas ultrapassado"
-                    )
-
-                    if pessoa.id in ordem:
-                        ordem.remove(pessoa.id)
-
-                    await self._log(
-                        texto=(
-                            f"👥 {pessoa.mention} foi desconectado "
-                            f"de {canal.mention} pelo limite de pessoas."
-                        )
-                    )
-
-                except discord.HTTPException:
-                    await self._log(
-                        texto=f"⚠️ Não consegui desconectar {pessoa.mention}."
-                    )
-
-            self.salvar()
-
-    # -------------------------------------------------
-    # APAGAR CALL
-    # -------------------------------------------------
-
-    async def _apagar(self, canal):
-
-        for membro in list(canal.members):
-            self._finalizar_sessao(membro.id)
-
-        self.calls.pop(canal.id, None)
-        self.locks.pop(canal.id, None)
-
+        excesso = len(canal.members) - limite
+        for pessoa in candidatos[:excesso]:
+            try:
+                await pessoa.move_to(None, reason=f"Limite de {limite} pessoas ultrapassado")
+                if pessoa.id in ordem:
+                    ordem.remove(pessoa.id)
+                await self._log(
+                    texto=f"👥 {pessoa.mention} foi desconectado de {canal.mention} pelo limite de pessoas."
+                )
+            except discord.HTTPException:
+                await self._log(texto=f"⚠️ Não consegui desconectar {pessoa.mention}.")
         self.salvar()
 
+    async def _forcar_afk(self, member):
+        """Aplica mute e deaf do servidor em quem está numa call AFK."""
+        if member.bot or member.voice is None:
+            return
+
+        # mute/deaf são estados impostos pelo servidor, não os controles
+        # pessoais de self_mute/self_deaf do usuário.
+        if member.voice.mute and member.voice.deaf:
+            return
+
         try:
-            await canal.delete(
-                reason="Call temporária vazia"
+            await member.edit(
+                mute=True,
+                deafen=True,
+                reason="Modo AFK: participantes não podem falar nem escutar"
+            )
+        except discord.Forbidden:
+            await self._log(
+                texto=(
+                    f"⚠️ Não consegui mutar e ensurdecer {member.mention} "
+                    "na call AFK. Verifique se o bot tem as permissões "
+                    "**Mutar membros** e **Ensurdecer membros**."
+                )
+            )
+        except discord.HTTPException:
+            await self._log(
+                texto=f"⚠️ Ocorreu um erro ao aplicar o modo AFK em {member.mention}."
             )
 
-        except (
-            discord.Forbidden,
-            discord.HTTPException,
-            discord.NotFound
-        ):
+    async def _verificar_entrada(self, member, canal):
+        dados = self.calls.get(canal.id)
+        if not dados or member.bot:
+            return
+        lock = self.locks.setdefault(canal.id, asyncio.Lock())
+        async with lock:
+            dados = self.calls.get(canal.id)
+            if not dados or member.voice is None or member.voice.channel is None:
+                return
+            if member.voice.channel.id != canal.id:
+                return
+            if dados.get("privada", False):
+                permitidos = dados.get("permitidos", [])
+                if member.id not in permitidos:
+                    try:
+                        await member.move_to(None, reason="Entrada não autorizada em call privada")
+                        await self._log(
+                            texto=f"🔒 {member.mention} tentou entrar na call privada {canal.mention} sem autorização."
+                        )
+                    except discord.HTTPException:
+                        await self._log(texto=f"⚠️ Não consegui desconectar {member.mention}.")
+                    return
+
+            # Em uma call AFK, todos entram com mute e deaf impostos
+            # pelo servidor, impedindo fala e áudio recebido.
+            if dados.get("afk"):
+                await self._forcar_afk(member)
+
+            await self.aplicar_limite(canal, dados)
+
+    # APAGAR CALL
+    async def _apagar(self, canal):
+        for membro in list(canal.members):
+            self._finalizar_sessao(membro.id)
+        self.calls.pop(canal.id, None)
+        self.locks.pop(canal.id, None)
+        self.salvar()
+        try:
+            await canal.delete(reason="Call temporária vazia")
+        except (discord.Forbidden, discord.HTTPException, discord.NotFound):
             pass
 
-    # -------------------------------------------------
     # EXCLUSÃO MANUAL
-    # -------------------------------------------------
-
     @commands.Cog.listener()
     async def on_guild_channel_delete(self, canal):
-
         if canal.id in self.calls:
-
             for membro in list(getattr(canal, "members", [])):
                 self._finalizar_sessao(membro.id)
-
             self.calls.pop(canal.id, None)
             self.locks.pop(canal.id, None)
-
             self.salvar()
 
-    # -------------------------------------------------
     # LIMPEZA AUTOMÁTICA
-    # -------------------------------------------------
-
     @tasks.loop(seconds=5)
     async def limpeza(self):
-
         agora = time.time()
-
         for cid, dados in list(self.calls.items()):
-
             canal = self.bot.get_channel(cid)
-
             if canal is None:
-
                 self.calls.pop(cid, None)
                 self.locks.pop(cid, None)
-
                 self.salvar()
                 continue
-
             if canal.members:
                 dados["vazia_desde"] = None
                 continue
-
             if dados.get("vazia_desde") is None:
                 dados["vazia_desde"] = agora
                 continue
-
             if agora - dados["vazia_desde"] >= TEMPO_VAZIA_SEG:
                 await self._apagar(canal)
 
     @limpeza.before_loop
     async def antes_limpeza(self):
-
         await self.bot.wait_until_ready()
-
         for cid, dados in self.calls.items():
-
             canal = self.bot.get_channel(cid)
-
-            self.locks.setdefault(
-                cid,
-                asyncio.Lock()
-            )
-
+            self.locks.setdefault(cid, asyncio.Lock())
             if canal:
-
-                dados["ordem"] = [
-                    membro.id
-                    for membro in canal.members
-                ]
-
-                dados["vazia_desde"] = (
-                    None if canal.members else time.time()
-                )
-
+                dados["ordem"] = [membro.id for membro in canal.members]
+                dados["vazia_desde"] = None if canal.members else time.time()
         await self._reconciliar_sessoes()
 
 
