@@ -14,6 +14,8 @@ SISTEMA DE CALLS TEMPORÁRIAS
 - Dono possui prioridade
 - Administradores também respeitam o limite
 - Call vazia por 30 segundos -> é apagada
+- !callinfo [@usuário] -> consulta tempo acumulado em calls temporárias
+- Histórico individual salvo separadamente em JSON
 """
 
 import asyncio
@@ -41,15 +43,44 @@ MAX_CONVIDADOS = 10
 COR_PRINCIPAL = 0x57F287
 COR_ALERTA = 0xED4245
 
+PASTA_DADOS = os.path.dirname(__file__)
+
 ARQUIVO = os.path.join(
-    os.path.dirname(__file__),
+    PASTA_DADOS,
     "dados_calls.json"
+)
+
+# Arquivo separado: apagar uma call não apaga as estatísticas dos usuários.
+ARQUIVO_ESTATISTICAS = os.path.join(
+    PASTA_DADOS,
+    "dados_tempo_calls.json"
 )
 
 
 def nome_padrao(privada):
     """Nome usado quando o dono não define um nome personalizado."""
     return "Call Privada" if privada else "Call Pública"
+
+
+def formatar_tempo(segundos):
+    """Converte segundos em um formato legível."""
+    segundos = max(0, int(segundos))
+    dias, resto = divmod(segundos, 86400)
+    horas, resto = divmod(resto, 3600)
+    minutos, segundos = divmod(resto, 60)
+
+    partes = []
+
+    if dias:
+        partes.append(f"{dias}d")
+    if horas:
+        partes.append(f"{horas}h")
+    if minutos:
+        partes.append(f"{minutos}min")
+    if segundos or not partes:
+        partes.append(f"{segundos}s")
+
+    return " ".join(partes)
 
 
 # =====================================================
@@ -265,7 +296,6 @@ class BotaoCriar(discord.ui.Button):
             interaction.user.id
         )
 
-        # Registra os botões persistentes.
         view.cog.bot.add_view(gerenciar)
 
         embed = GerenciarCallView.embed_gerenciamento(
@@ -273,7 +303,6 @@ class BotaoCriar(discord.ui.Button):
             canal.id
         )
 
-        # Mensagem efêmera: somente o dono consegue ver.
         await interaction.followup.send(
             content="⚙️ **Sua call foi criada! Gerencie sua sala por aqui:**",
             embed=embed,
@@ -548,10 +577,14 @@ class GerenciarCallView(discord.ui.View):
 
         canal = cog.bot.get_channel(canal_id)
 
+        criada_em = dados.get("criada_em", time.time())
+        duracao = formatar_tempo(time.time() - criada_em)
+
         embed.description = (
             f"🎙️ **Sala:** {canal.mention if canal else 'Indisponível'}\n"
             f"🔐 **Tipo:** {'Privada' if dados.get('privada') else 'Pública'}\n"
-            f"👥 **Limite:** {dados.get('limite', 2)} pessoas\n\n"
+            f"👥 **Limite:** {dados.get('limite', 2)} pessoas\n"
+            f"🟢 **Call ativa há:** {duracao}\n\n"
             "Use os botões abaixo para modificar sua sala."
         )
 
@@ -594,10 +627,6 @@ class GerenciarCallView(discord.ui.View):
 
         return canal, dados
 
-    # -------------------------------------------------
-    # ADICIONAR PESSOAS
-    # -------------------------------------------------
-
     async def adicionar_callback(self, interaction):
 
         resultado = await self.verificar(interaction)
@@ -616,10 +645,6 @@ class GerenciarCallView(discord.ui.View):
             view=view,
             ephemeral=True
         )
-
-    # -------------------------------------------------
-    # ALTERAR LIMITE
-    # -------------------------------------------------
 
     async def limite_callback(self, interaction):
 
@@ -640,10 +665,6 @@ class GerenciarCallView(discord.ui.View):
             ephemeral=True
         )
 
-    # -------------------------------------------------
-    # ALTERNAR PÚBLICA / PRIVADA
-    # -------------------------------------------------
-
     async def tipo_callback(self, interaction):
 
         resultado = await self.verificar(interaction)
@@ -661,14 +682,12 @@ class GerenciarCallView(discord.ui.View):
 
             if nova_privacidade:
 
-                # Torna privada.
                 await canal.set_permissions(
                     guild.default_role,
                     view_channel=True,
                     connect=False
                 )
 
-                # Libera o dono.
                 dono = guild.get_member(dados["dono"])
 
                 if dono:
@@ -680,7 +699,6 @@ class GerenciarCallView(discord.ui.View):
                         speak=True
                     )
 
-                # Libera todos os convidados cadastrados.
                 for uid in dados.get("permitidos", []):
 
                     membro = guild.get_member(uid)
@@ -696,15 +714,12 @@ class GerenciarCallView(discord.ui.View):
 
             else:
 
-                # Torna pública.
                 await canal.set_permissions(
                     guild.default_role,
                     view_channel=True,
                     connect=True
                 )
 
-                # Remove permissões individuais dos convidados.
-                # A permissão pública passa a controlar o acesso.
                 for uid in dados.get("permitidos", []):
 
                     membro = guild.get_member(uid)
@@ -716,7 +731,6 @@ class GerenciarCallView(discord.ui.View):
                             overwrite=None
                         )
 
-                # Restaura a permissão explícita do dono.
                 dono = guild.get_member(dados["dono"])
 
                 if dono:
@@ -744,7 +758,6 @@ class GerenciarCallView(discord.ui.View):
 
         dados["privada"] = nova_privacidade
 
-        # Sem nome personalizado: atualiza o nome padrão do canal.
         if not dados.get("nome"):
 
             try:
@@ -759,7 +772,6 @@ class GerenciarCallView(discord.ui.View):
 
         self.cog.salvar()
 
-        # Atualiza o botão e a mensagem.
         self.botao_tipo.label = (
             "Tornar pública"
             if nova_privacidade
@@ -853,7 +865,6 @@ class AdicionarPessoasView(discord.ui.View):
 
                 permitidos.append(membro.id)
 
-            # Se estiver privada, libera imediatamente.
             if dados.get("privada", False):
 
                 try:
@@ -976,7 +987,6 @@ class AlterarLimiteView(discord.ui.View):
             view=None
         )
 
-        # Desconecta participantes excedentes.
         if len(canal.members) > limite:
 
             ordem = dados.setdefault("ordem", [])
@@ -1030,19 +1040,18 @@ class CallCog(commands.Cog):
         self.calls = {}
         self.locks = {}
 
-    # -------------------------------------------------
-    # CICLO DE VIDA
-    # -------------------------------------------------
+        # Estatísticas independentes das calls temporárias.
+        self.estatisticas = {"usuarios": {}}
 
     async def cog_load(self):
 
         self.carregar()
+        self.carregar_estatisticas()
 
         self.bot.add_view(
             PainelView(self)
         )
 
-        # Recupera os controles persistentes das calls.
         for cid, dados in self.calls.items():
 
             self.locks.setdefault(
@@ -1065,7 +1074,7 @@ class CallCog(commands.Cog):
         self.limpeza.cancel()
 
     # -------------------------------------------------
-    # PERSISTÊNCIA
+    # PERSISTÊNCIA DAS CALLS
     # -------------------------------------------------
 
     def carregar(self):
@@ -1094,6 +1103,7 @@ class CallCog(commands.Cog):
             dados.setdefault("permitidos", [])
             dados.setdefault("vazia_desde", time.time())
             dados.setdefault("nome", None)
+            dados.setdefault("criada_em", time.time())
 
     def salvar(self):
 
@@ -1116,6 +1126,195 @@ class CallCog(commands.Cog):
         except OSError as erro:
 
             print(f"Erro salvando calls: {erro}")
+
+    # -------------------------------------------------
+    # PERSISTÊNCIA DAS ESTATÍSTICAS
+    # -------------------------------------------------
+
+    def carregar_estatisticas(self):
+
+        try:
+
+            with open(ARQUIVO_ESTATISTICAS, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+
+            if isinstance(dados, dict):
+                self.estatisticas = dados
+            else:
+                self.estatisticas = {"usuarios": {}}
+
+        except (FileNotFoundError, json.JSONDecodeError):
+
+            self.estatisticas = {"usuarios": {}}
+
+        self.estatisticas.setdefault("usuarios", {})
+
+    def salvar_estatisticas(self):
+
+        try:
+
+            with open(ARQUIVO_ESTATISTICAS, "w", encoding="utf-8") as f:
+
+                json.dump(
+                    self.estatisticas,
+                    f,
+                    ensure_ascii=False,
+                    indent=4
+                )
+
+        except OSError as erro:
+
+            print(f"Erro salvando estatísticas de calls: {erro}")
+
+    def _dados_usuario(self, user_id):
+
+        usuarios = self.estatisticas.setdefault("usuarios", {})
+        chave = str(user_id)
+
+        if chave not in usuarios:
+
+            usuarios[chave] = {
+                "tempo_total": 0,
+                "entradas": 0,
+                "ultima_sessao": 0,
+                "ultima_entrada": None,
+                "ativo_desde": None,
+                "canal_id": None
+            }
+
+        dados = usuarios[chave]
+
+        dados.setdefault("tempo_total", 0)
+        dados.setdefault("entradas", 0)
+        dados.setdefault("ultima_sessao", 0)
+        dados.setdefault("ultima_entrada", None)
+        dados.setdefault("ativo_desde", None)
+        dados.setdefault("canal_id", None)
+
+        return dados
+
+    def _iniciar_sessao(self, member, canal):
+
+        if member.bot:
+            return
+
+        dados = self._dados_usuario(member.id)
+
+        # Evita iniciar duas vezes a mesma sessão.
+        if dados.get("ativo_desde") is not None:
+            if int(dados.get("canal_id") or 0) == canal.id:
+                return
+
+            # Se houve troca direta entre duas calls monitoradas,
+            # encerra a sessão anterior antes de iniciar a nova.
+            self._finalizar_sessao(member.id)
+
+        agora = time.time()
+
+        dados["ativo_desde"] = agora
+        dados["canal_id"] = canal.id
+        dados["ultima_entrada"] = agora
+
+        self.salvar_estatisticas()
+
+    def _finalizar_sessao(self, user_id, instante_final=None):
+
+        dados = self._dados_usuario(user_id)
+        inicio = dados.get("ativo_desde")
+
+        if inicio is None:
+            return
+
+        fim = instante_final if instante_final is not None else time.time()
+        duracao = max(0, int(fim - float(inicio)))
+
+        dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
+        dados["entradas"] = int(dados.get("entradas", 0)) + 1
+        dados["ultima_sessao"] = duracao
+        dados["ativo_desde"] = None
+        dados["canal_id"] = None
+
+        self.salvar_estatisticas()
+
+    def _tempo_total_usuario(self, user_id):
+
+        dados = self._dados_usuario(user_id)
+        total = int(dados.get("tempo_total", 0))
+
+        inicio = dados.get("ativo_desde")
+
+        if inicio is not None:
+            total += max(0, int(time.time() - float(inicio)))
+
+        return total
+
+    async def _reconciliar_sessoes(self):
+
+        """
+        Após reiniciar, confere quem ainda está nas calls monitoradas.
+        O período em que o bot ficou desligado não é contado.
+        """
+
+        agora = time.time()
+
+        for chave, dados in self.estatisticas.get("usuarios", {}).items():
+
+            inicio = dados.get("ativo_desde")
+
+            if inicio is None:
+                continue
+
+            user_id = int(chave)
+            canal_id = dados.get("canal_id")
+            membro_encontrado = None
+            canal_encontrado = None
+
+            for guild in self.bot.guilds:
+
+                membro = guild.get_member(user_id)
+
+                if membro:
+                    membro_encontrado = membro
+                    break
+
+            if membro_encontrado and membro_encontrado.voice:
+                canal_atual = membro_encontrado.voice.channel
+
+                if canal_atual and canal_atual.id in self.calls:
+                    canal_encontrado = canal_atual
+
+            if canal_encontrado and canal_encontrado.id == int(canal_id or 0):
+
+                # Consolida o trecho anterior e continua a sessão a partir
+                # da volta do bot, sem perder o tempo já contado.
+                duracao = max(0, int(agora - float(inicio)))
+                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
+                dados["ativo_desde"] = agora
+
+            else:
+
+                # Encerra a sessão pendente usando o último início salvo.
+                # Não é possível saber exatamente quando a pessoa saiu
+                # enquanto o bot estava desligado.
+                duracao = max(0, int(agora - float(inicio)))
+                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
+                dados["entradas"] = int(dados.get("entradas", 0)) + 1
+                dados["ultima_sessao"] = duracao
+                dados["ativo_desde"] = None
+                dados["canal_id"] = None
+
+        self.salvar_estatisticas()
+
+        # Registra quem já estava conectado quando o bot iniciou.
+        for guild in self.bot.guilds:
+
+            for canal in guild.voice_channels:
+
+                if canal.id not in self.calls:
+                    continue
+
+                for membro in canal.members:
+                    self._iniciar_sessao(membro, canal)
 
     # -------------------------------------------------
     # LOGS
@@ -1153,6 +1352,64 @@ class CallCog(commands.Cog):
                     return canal
 
         return None
+
+    # -------------------------------------------------
+    # COMANDO DE INFORMAÇÕES DE CALL
+    # -------------------------------------------------
+
+    @commands.command(name="callinfo", aliases=["infocall", "tempocall"])
+    async def callinfo(self, ctx, membro: discord.Member = None):
+
+        membro = membro or ctx.author
+
+        dados = self._dados_usuario(membro.id)
+
+        tempo_total = self._tempo_total_usuario(membro.id)
+        entradas = int(dados.get("entradas", 0))
+        ultima_sessao = int(dados.get("ultima_sessao", 0))
+
+        ativo_desde = dados.get("ativo_desde")
+        esta_em_call_monitorada = ativo_desde is not None
+
+        embed = discord.Embed(
+            title="📊 Estatísticas de call",
+            color=COR_PRINCIPAL
+        )
+
+        embed.set_thumbnail(url=membro.display_avatar.url)
+
+        embed.description = (
+            f"**Usuário:** {membro.mention}\n\n"
+            f"🟢 **Tempo total em calls:** {formatar_tempo(tempo_total)}\n"
+            f"📞 **Sessões finalizadas:** {entradas}\n"
+            f"⏱️ **Última sessão:** {formatar_tempo(ultima_sessao)}\n"
+        )
+
+        if esta_em_call_monitorada:
+
+            tempo_atual = max(0, int(time.time() - float(ativo_desde)))
+
+            embed.add_field(
+                name="🟢 Sessão atual",
+                value=(
+                    f"Está em uma call há **{formatar_tempo(tempo_atual)}**."
+                ),
+                inline=False
+            )
+
+        else:
+
+            embed.add_field(
+                name="Estado",
+                value="Não está em uma call temporária monitorada.",
+                inline=False
+            )
+
+        embed.set_footer(
+            text="Contagem referente às calls temporárias deste bot."
+        )
+
+        await ctx.send(embed=embed)
 
     # -------------------------------------------------
     # PAINEL PRINCIPAL
@@ -1276,7 +1533,6 @@ class CallCog(commands.Cog):
                         )
                     )
 
-        # Nome personalizado, ou "Call Pública" / "Call Privada".
         nome_canal = (
             f"📞 {nome}"
             if nome
@@ -1309,7 +1565,8 @@ class CallCog(commands.Cog):
             ),
 
             "ordem": [],
-            "vazia_desde": time.time()
+            "vazia_desde": time.time(),
+            "criada_em": time.time()
 
         }
 
@@ -1333,7 +1590,7 @@ class CallCog(commands.Cog):
         return canal, False
 
     # -------------------------------------------------
-    # MONITORAMENTO DE VOZ
+    # MONITORAMENTO DE VOZ E CONTAGEM INDIVIDUAL
     # -------------------------------------------------
 
     @commands.Cog.listener()
@@ -1347,10 +1604,13 @@ class CallCog(commands.Cog):
         if before.channel == after.channel:
             return
 
+        # Saiu de uma call temporária: encerra e salva a sessão.
         if (
             before.channel
             and before.channel.id in self.calls
         ):
+
+            self._finalizar_sessao(member.id)
 
             dados = self.calls[before.channel.id]
 
@@ -1364,6 +1624,7 @@ class CallCog(commands.Cog):
 
             self.salvar()
 
+        # Entrou em uma call temporária: inicia a contagem.
         if (
             after.channel
             and after.channel.id in self.calls
@@ -1379,6 +1640,8 @@ class CallCog(commands.Cog):
                 ordem.remove(member.id)
 
             ordem.append(member.id)
+
+            self._iniciar_sessao(member, after.channel)
 
             self.salvar()
 
@@ -1419,8 +1682,6 @@ class CallCog(commands.Cog):
             if member.voice.channel.id != canal.id:
                 return
 
-            # PRIVACIDADE
-
             if dados.get("privada", False):
 
                 permitidos = dados.get("permitidos", [])
@@ -1449,8 +1710,6 @@ class CallCog(commands.Cog):
                         )
 
                     return
-
-            # LIMITE
 
             limite = dados.get("limite", canal.user_limit)
 
@@ -1517,6 +1776,11 @@ class CallCog(commands.Cog):
 
     async def _apagar(self, canal):
 
+        # Normalmente a call só é apagada vazia. Esta verificação
+        # evita perder uma sessão caso a função seja chamada manualmente.
+        for membro in list(canal.members):
+            self._finalizar_sessao(membro.id)
+
         self.calls.pop(canal.id, None)
 
         self.locks.pop(canal.id, None)
@@ -1545,6 +1809,9 @@ class CallCog(commands.Cog):
     async def on_guild_channel_delete(self, canal):
 
         if canal.id in self.calls:
+
+            for membro in list(getattr(canal, "members", [])):
+                self._finalizar_sessao(membro.id)
 
             self.calls.pop(canal.id, None)
 
@@ -1618,6 +1885,8 @@ class CallCog(commands.Cog):
                 dados["vazia_desde"] = (
                     None if canal.members else time.time()
                 )
+
+        await self._reconciliar_sessoes()
 
 
 # =====================================================
