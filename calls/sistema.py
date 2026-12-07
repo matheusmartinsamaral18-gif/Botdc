@@ -45,12 +45,8 @@ COR_ALERTA = 0xED4245
 
 PASTA_DADOS = os.path.dirname(__file__)
 
-ARQUIVO = os.path.join(
-    PASTA_DADOS,
-    "dados_calls.json"
-)
+ARQUIVO = os.path.join(PASTA_DADOS, "dados_calls.json")
 
-# Arquivo separado: apagar uma call não apaga as estatísticas dos usuários.
 ARQUIVO_ESTATISTICAS = os.path.join(
     PASTA_DADOS,
     "dados_tempo_calls.json"
@@ -58,12 +54,10 @@ ARQUIVO_ESTATISTICAS = os.path.join(
 
 
 def nome_padrao(privada):
-    """Nome usado quando o dono não define um nome personalizado."""
     return "Call Privada" if privada else "Call Pública"
 
 
 def formatar_tempo(segundos):
-    """Converte segundos em um formato legível."""
     segundos = max(0, int(segundos))
     dias, resto = divmod(segundos, 86400)
     horas, resto = divmod(resto, 3600)
@@ -139,7 +133,6 @@ class NomeModal(discord.ui.Modal, title="Nome da call"):
 
     def __init__(self, view):
         super().__init__()
-
         self.view_ref = view
 
         if view.nome:
@@ -148,7 +141,6 @@ class NomeModal(discord.ui.Modal, title="Nome da call"):
     async def on_submit(self, interaction):
 
         self.view_ref.nome = self.nome.value.strip() or None
-
         self.view_ref.atualizar()
 
         await interaction.response.edit_message(
@@ -164,22 +156,18 @@ class NomeModal(discord.ui.Modal, title="Nome da call"):
 class BotaoTipo(discord.ui.Button):
 
     def __init__(self, privada):
-
         super().__init__(
             label="Privada" if privada else "Pública",
             emoji="🔒" if privada else "🌎",
             style=discord.ButtonStyle.secondary,
             row=0
         )
-
         self.privada = privada
 
     async def callback(self, interaction):
 
         view = self.view
-
         view.privada = self.privada
-
         view.atualizar()
 
         await interaction.response.edit_message(
@@ -195,7 +183,6 @@ class BotaoTipo(discord.ui.Button):
 class BotaoNome(discord.ui.Button):
 
     def __init__(self):
-
         super().__init__(
             label="Nome",
             emoji="✏️",
@@ -204,10 +191,7 @@ class BotaoNome(discord.ui.Button):
         )
 
     async def callback(self, interaction):
-
-        await interaction.response.send_modal(
-            NomeModal(self.view)
-        )
+        await interaction.response.send_modal(NomeModal(self.view))
 
 
 # =====================================================
@@ -217,22 +201,18 @@ class BotaoNome(discord.ui.Button):
 class BotaoLimite(discord.ui.Button):
 
     def __init__(self, limite, row):
-
         super().__init__(
             label=str(limite),
             emoji="👥",
             style=discord.ButtonStyle.secondary,
             row=row
         )
-
         self.limite = limite
 
     async def callback(self, interaction):
 
         view = self.view
-
         view.limite = self.limite
-
         view.atualizar()
 
         await interaction.response.edit_message(
@@ -248,7 +228,6 @@ class BotaoLimite(discord.ui.Button):
 class BotaoCriar(discord.ui.Button):
 
     def __init__(self):
-
         super().__init__(
             label="Criar call",
             emoji="✅",
@@ -271,7 +250,6 @@ class BotaoCriar(discord.ui.Button):
         )
 
         if canal is None:
-
             return await interaction.edit_original_response(
                 content="❌ Não consegui criar sua call. Verifique as permissões do bot.",
                 embed=None,
@@ -279,16 +257,11 @@ class BotaoCriar(discord.ui.Button):
             )
 
         if ja_existia:
-
             return await interaction.edit_original_response(
                 content=f"⚠️ Você já possui uma call: {canal.mention}",
                 embed=None,
                 view=None
             )
-
-        # ---------------------------------------------
-        # GERENCIAMENTO EXCLUSIVO DO DONO
-        # ---------------------------------------------
 
         gerenciar = GerenciarCallView(
             view.cog,
@@ -324,7 +297,6 @@ class BotaoCriar(discord.ui.Button):
 class BotaoCancelar(discord.ui.Button):
 
     def __init__(self):
-
         super().__init__(
             label="Cancelar",
             emoji="✖️",
@@ -333,7 +305,6 @@ class BotaoCancelar(discord.ui.Button):
         )
 
     async def callback(self, interaction):
-
         await interaction.response.edit_message(
             content="❌ Criação cancelada.",
             embed=None,
@@ -348,7 +319,6 @@ class BotaoCancelar(discord.ui.Button):
 class BotaoLimpar(discord.ui.Button):
 
     def __init__(self):
-
         super().__init__(
             label="Limpar",
             emoji="🧹",
@@ -359,7 +329,6 @@ class BotaoLimpar(discord.ui.Button):
     async def callback(self, interaction):
 
         view = self.view
-
         view.permitidos = []
         view.nomes_permitidos = []
 
@@ -395,7 +364,6 @@ class CriarCallView(discord.ui.View):
         ]
 
         self.botao_nome = BotaoNome()
-
         self.botoes_limite = []
 
         for botao in self.botoes_tipo:
@@ -404,12 +372,7 @@ class CriarCallView(discord.ui.View):
         self.add_item(self.botao_nome)
 
         for i, numero in enumerate(LIMITES):
-
-            botao = BotaoLimite(
-                numero,
-                row=1 + i // 5
-            )
-
+            botao = BotaoLimite(numero, row=1 + i // 5)
             self.botoes_limite.append(botao)
             self.add_item(botao)
 
@@ -442,7 +405,6 @@ class CriarCallView(discord.ui.View):
                 continue
 
             if membro.id not in selecionados:
-
                 selecionados.append(membro.id)
                 nomes.append(membro.display_name)
 
@@ -457,7 +419,6 @@ class CriarCallView(discord.ui.View):
     def atualizar(self):
 
         for botao in self.botoes_tipo:
-
             botao.style = (
                 discord.ButtonStyle.primary
                 if botao.privada == self.privada
@@ -465,7 +426,6 @@ class CriarCallView(discord.ui.View):
             )
 
         for botao in self.botoes_limite:
-
             botao.style = (
                 discord.ButtonStyle.primary
                 if botao.limite == self.limite
@@ -578,13 +538,13 @@ class GerenciarCallView(discord.ui.View):
         canal = cog.bot.get_channel(canal_id)
 
         criada_em = dados.get("criada_em", time.time())
-        duracao = formatar_tempo(time.time() - criada_em)
+        timestamp = int(criada_em)
 
         embed.description = (
             f"🎙️ **Sala:** {canal.mention if canal else 'Indisponível'}\n"
             f"🔐 **Tipo:** {'Privada' if dados.get('privada') else 'Pública'}\n"
             f"👥 **Limite:** {dados.get('limite', 2)} pessoas\n"
-            f"🟢 **Call ativa há:** {duracao}\n\n"
+            f"🟢 **Criada:** <t:{timestamp}:R>\n\n"
             "Use os botões abaixo para modificar sua sala."
         )
 
@@ -595,34 +555,26 @@ class GerenciarCallView(discord.ui.View):
         dados = self.cog.calls.get(self.canal_id)
 
         if not dados:
-
             await interaction.response.send_message(
                 "❌ Essa call não existe mais.",
                 ephemeral=True
             )
-
             return None
 
         if interaction.user.id != dados.get("dono"):
-
             await interaction.response.send_message(
                 "❌ Somente o dono da call pode gerenciá-la.",
                 ephemeral=True
             )
-
             return None
 
-        canal = interaction.guild.get_channel(
-            self.canal_id
-        )
+        canal = interaction.guild.get_channel(self.canal_id)
 
         if canal is None:
-
             await interaction.response.send_message(
                 "❌ A call não foi encontrada.",
                 ephemeral=True
             )
-
             return None
 
         return canal, dados
@@ -673,7 +625,6 @@ class GerenciarCallView(discord.ui.View):
             return
 
         canal, dados = resultado
-
         guild = interaction.guild
 
         nova_privacidade = not dados.get("privada", False)
@@ -691,7 +642,6 @@ class GerenciarCallView(discord.ui.View):
                 dono = guild.get_member(dados["dono"])
 
                 if dono:
-
                     await canal.set_permissions(
                         dono,
                         view_channel=True,
@@ -704,7 +654,6 @@ class GerenciarCallView(discord.ui.View):
                     membro = guild.get_member(uid)
 
                     if membro and not membro.bot:
-
                         await canal.set_permissions(
                             membro,
                             view_channel=True,
@@ -725,7 +674,6 @@ class GerenciarCallView(discord.ui.View):
                     membro = guild.get_member(uid)
 
                     if membro:
-
                         await canal.set_permissions(
                             membro,
                             overwrite=None
@@ -734,7 +682,6 @@ class GerenciarCallView(discord.ui.View):
                 dono = guild.get_member(dados["dono"])
 
                 if dono:
-
                     await canal.set_permissions(
                         dono,
                         view_channel=True,
@@ -743,14 +690,12 @@ class GerenciarCallView(discord.ui.View):
                     )
 
         except discord.Forbidden:
-
             return await interaction.response.send_message(
                 "❌ Não tenho permissão para alterar a privacidade da call.",
                 ephemeral=True
             )
 
         except discord.HTTPException:
-
             return await interaction.response.send_message(
                 "❌ Ocorreu um erro ao alterar a privacidade.",
                 ephemeral=True
@@ -759,29 +704,22 @@ class GerenciarCallView(discord.ui.View):
         dados["privada"] = nova_privacidade
 
         if not dados.get("nome"):
-
             try:
-
                 await canal.edit(
                     name=f"📞 {nome_padrao(nova_privacidade)}",
                     reason="Tipo da call alterado pelo dono"
                 )
-
             except discord.HTTPException:
                 pass
 
         self.cog.salvar()
 
         self.botao_tipo.label = (
-            "Tornar pública"
-            if nova_privacidade
-            else "Tornar privada"
+            "Tornar pública" if nova_privacidade else "Tornar privada"
         )
 
         self.botao_tipo.emoji = (
-            "🌎"
-            if nova_privacidade
-            else "🔒"
+            "🌎" if nova_privacidade else "🔒"
         )
 
         await interaction.response.edit_message(
@@ -818,25 +756,20 @@ class AdicionarPessoasView(discord.ui.View):
         dados = self.cog.calls.get(self.canal_id)
 
         if not dados:
-
             return await interaction.response.send_message(
                 "❌ Essa call não existe mais.",
                 ephemeral=True
             )
 
         if interaction.user.id != dados.get("dono"):
-
             return await interaction.response.send_message(
                 "❌ Somente o dono pode adicionar pessoas.",
                 ephemeral=True
             )
 
-        canal = interaction.guild.get_channel(
-            self.canal_id
-        )
+        canal = interaction.guild.get_channel(self.canal_id)
 
         if canal is None:
-
             return await interaction.response.send_message(
                 "❌ Call não encontrada.",
                 ephemeral=True
@@ -851,9 +784,7 @@ class AdicionarPessoasView(discord.ui.View):
 
         for usuario in select.values:
 
-            membro = interaction.guild.get_member(
-                usuario.id
-            )
+            membro = interaction.guild.get_member(usuario.id)
 
             if membro is None or membro.bot:
                 continue
@@ -862,20 +793,16 @@ class AdicionarPessoasView(discord.ui.View):
                 continue
 
             if membro.id not in permitidos:
-
                 permitidos.append(membro.id)
 
             if dados.get("privada", False):
-
                 try:
-
                     await canal.set_permissions(
                         membro,
                         view_channel=True,
                         connect=True,
                         speak=True
                     )
-
                 except discord.HTTPException:
                     continue
 
@@ -884,7 +811,6 @@ class AdicionarPessoasView(discord.ui.View):
         self.cog.salvar()
 
         if adicionados:
-
             await interaction.response.edit_message(
                 content=(
                     "✅ **Pessoas adicionadas:**\n"
@@ -892,9 +818,7 @@ class AdicionarPessoasView(discord.ui.View):
                 ),
                 view=None
             )
-
         else:
-
             await interaction.response.edit_message(
                 content="⚠️ Nenhuma pessoa nova foi adicionada.",
                 view=None
@@ -930,7 +854,6 @@ class AlterarLimiteView(discord.ui.View):
         )
 
         select.callback = self.selecionar_limite
-
         self.add_item(select)
 
     async def selecionar_limite(self, interaction):
@@ -938,25 +861,20 @@ class AlterarLimiteView(discord.ui.View):
         dados = self.cog.calls.get(self.canal_id)
 
         if not dados:
-
             return await interaction.response.send_message(
                 "❌ Essa call não existe mais.",
                 ephemeral=True
             )
 
         if interaction.user.id != dados.get("dono"):
-
             return await interaction.response.send_message(
                 "❌ Somente o dono pode alterar o limite.",
                 ephemeral=True
             )
 
-        canal = interaction.guild.get_channel(
-            self.canal_id
-        )
+        canal = interaction.guild.get_channel(self.canal_id)
 
         if canal is None:
-
             return await interaction.response.send_message(
                 "❌ Call não encontrada.",
                 ephemeral=True
@@ -965,21 +883,17 @@ class AlterarLimiteView(discord.ui.View):
         limite = int(interaction.data["values"][0])
 
         try:
-
             await canal.edit(
                 user_limit=limite,
                 reason="Limite alterado pelo dono da call"
             )
-
         except discord.HTTPException:
-
             return await interaction.response.send_message(
                 "❌ Não consegui alterar o limite.",
                 ephemeral=True
             )
 
         dados["limite"] = limite
-
         self.cog.salvar()
 
         await interaction.response.edit_message(
@@ -1010,9 +924,7 @@ class AlterarLimiteView(discord.ui.View):
             excesso = len(canal.members) - limite
 
             for membro in candidatos[:excesso]:
-
                 try:
-
                     await membro.move_to(
                         None,
                         reason="Novo limite da call ultrapassado"
@@ -1036,11 +948,9 @@ class CallCog(commands.Cog):
     def __init__(self, bot):
 
         self.bot = bot
-
         self.calls = {}
         self.locks = {}
 
-        # Estatísticas independentes das calls temporárias.
         self.estatisticas = {"usuarios": {}}
 
     async def cog_load(self):
@@ -1048,16 +958,11 @@ class CallCog(commands.Cog):
         self.carregar()
         self.carregar_estatisticas()
 
-        self.bot.add_view(
-            PainelView(self)
-        )
+        self.bot.add_view(PainelView(self))
 
         for cid, dados in self.calls.items():
 
-            self.locks.setdefault(
-                cid,
-                asyncio.Lock()
-            )
+            self.locks.setdefault(cid, asyncio.Lock())
 
             self.bot.add_view(
                 GerenciarCallView(
@@ -1070,7 +975,6 @@ class CallCog(commands.Cog):
         self.limpeza.start()
 
     async def cog_unload(self):
-
         self.limpeza.cancel()
 
     # -------------------------------------------------
@@ -1080,12 +984,10 @@ class CallCog(commands.Cog):
     def carregar(self):
 
         try:
-
             with open(ARQUIVO, "r", encoding="utf-8") as f:
                 bruto = json.load(f)
 
         except (FileNotFoundError, json.JSONDecodeError):
-
             self.calls = {}
             return
 
@@ -1098,7 +1000,6 @@ class CallCog(commands.Cog):
         }
 
         for dados in self.calls.values():
-
             dados.setdefault("ordem", [])
             dados.setdefault("permitidos", [])
             dados.setdefault("vazia_desde", time.time())
@@ -1108,9 +1009,7 @@ class CallCog(commands.Cog):
     def salvar(self):
 
         try:
-
             with open(ARQUIVO, "w", encoding="utf-8") as f:
-
                 json.dump(
                     {
                         "calls": {
@@ -1124,7 +1023,6 @@ class CallCog(commands.Cog):
                 )
 
         except OSError as erro:
-
             print(f"Erro salvando calls: {erro}")
 
     # -------------------------------------------------
@@ -1134,7 +1032,6 @@ class CallCog(commands.Cog):
     def carregar_estatisticas(self):
 
         try:
-
             with open(ARQUIVO_ESTATISTICAS, "r", encoding="utf-8") as f:
                 dados = json.load(f)
 
@@ -1144,7 +1041,6 @@ class CallCog(commands.Cog):
                 self.estatisticas = {"usuarios": {}}
 
         except (FileNotFoundError, json.JSONDecodeError):
-
             self.estatisticas = {"usuarios": {}}
 
         self.estatisticas.setdefault("usuarios", {})
@@ -1152,9 +1048,7 @@ class CallCog(commands.Cog):
     def salvar_estatisticas(self):
 
         try:
-
             with open(ARQUIVO_ESTATISTICAS, "w", encoding="utf-8") as f:
-
                 json.dump(
                     self.estatisticas,
                     f,
@@ -1163,7 +1057,6 @@ class CallCog(commands.Cog):
                 )
 
         except OSError as erro:
-
             print(f"Erro salvando estatísticas de calls: {erro}")
 
     def _dados_usuario(self, user_id):
@@ -1172,7 +1065,6 @@ class CallCog(commands.Cog):
         chave = str(user_id)
 
         if chave not in usuarios:
-
             usuarios[chave] = {
                 "tempo_total": 0,
                 "entradas": 0,
@@ -1200,13 +1092,11 @@ class CallCog(commands.Cog):
 
         dados = self._dados_usuario(member.id)
 
-        # Evita iniciar duas vezes a mesma sessão.
         if dados.get("ativo_desde") is not None:
+
             if int(dados.get("canal_id") or 0) == canal.id:
                 return
 
-            # Se houve troca direta entre duas calls monitoradas,
-            # encerra a sessão anterior antes de iniciar a nova.
             self._finalizar_sessao(member.id)
 
         agora = time.time()
@@ -1266,11 +1156,11 @@ class CallCog(commands.Cog):
 
             user_id = int(chave)
             canal_id = dados.get("canal_id")
+
             membro_encontrado = None
             canal_encontrado = None
 
             for guild in self.bot.guilds:
-
                 membro = guild.get_member(user_id)
 
                 if membro:
@@ -1278,6 +1168,7 @@ class CallCog(commands.Cog):
                     break
 
             if membro_encontrado and membro_encontrado.voice:
+
                 canal_atual = membro_encontrado.voice.channel
 
                 if canal_atual and canal_atual.id in self.calls:
@@ -1285,19 +1176,22 @@ class CallCog(commands.Cog):
 
             if canal_encontrado and canal_encontrado.id == int(canal_id or 0):
 
-                # Consolida o trecho anterior e continua a sessão a partir
-                # da volta do bot, sem perder o tempo já contado.
                 duracao = max(0, int(agora - float(inicio)))
-                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
+
+                dados["tempo_total"] = (
+                    int(dados.get("tempo_total", 0)) + duracao
+                )
+
                 dados["ativo_desde"] = agora
 
             else:
 
-                # Encerra a sessão pendente usando o último início salvo.
-                # Não é possível saber exatamente quando a pessoa saiu
-                # enquanto o bot estava desligado.
                 duracao = max(0, int(agora - float(inicio)))
-                dados["tempo_total"] = int(dados.get("tempo_total", 0)) + duracao
+
+                dados["tempo_total"] = (
+                    int(dados.get("tempo_total", 0)) + duracao
+                )
+
                 dados["entradas"] = int(dados.get("entradas", 0)) + 1
                 dados["ultima_sessao"] = duracao
                 dados["ativo_desde"] = None
@@ -1305,7 +1199,6 @@ class CallCog(commands.Cog):
 
         self.salvar_estatisticas()
 
-        # Registra quem já estava conectado quando o bot iniciou.
         for guild in self.bot.guilds:
 
             for canal in guild.voice_channels:
@@ -1325,14 +1218,11 @@ class CallCog(commands.Cog):
         canal = self.bot.get_channel(LOGS_CHANNEL_ID)
 
         if canal:
-
             try:
-
                 await canal.send(
                     content=texto,
                     embed=embed
                 )
-
             except discord.HTTPException:
                 pass
 
@@ -1357,7 +1247,10 @@ class CallCog(commands.Cog):
     # COMANDO DE INFORMAÇÕES DE CALL
     # -------------------------------------------------
 
-    @commands.command(name="callinfo", aliases=["infocall", "tempocall"])
+    @commands.command(
+        name="callinfo",
+        aliases=["infocall", "tempocall"]
+    )
     async def callinfo(self, ctx, membro: discord.Member = None):
 
         membro = membro or ctx.author
@@ -1369,7 +1262,6 @@ class CallCog(commands.Cog):
         ultima_sessao = int(dados.get("ultima_sessao", 0))
 
         ativo_desde = dados.get("ativo_desde")
-        esta_em_call_monitorada = ativo_desde is not None
 
         embed = discord.Embed(
             title="📊 Estatísticas de call",
@@ -1382,26 +1274,53 @@ class CallCog(commands.Cog):
             f"**Usuário:** {membro.mention}\n\n"
             f"🟢 **Tempo total em calls:** {formatar_tempo(tempo_total)}\n"
             f"📞 **Sessões finalizadas:** {entradas}\n"
-            f"⏱️ **Última sessão:** {formatar_tempo(ultima_sessao)}\n"
+            f"⏱️ **Última sessão:** {formatar_tempo(ultima_sessao)}"
         )
 
-        if esta_em_call_monitorada:
+        if membro.voice and membro.voice.channel:
 
-            tempo_atual = max(0, int(time.time() - float(ativo_desde)))
+            canal_atual = membro.voice.channel
+
+            if (
+                ativo_desde is not None
+                and int(dados.get("canal_id") or 0) == canal_atual.id
+            ):
+
+                tempo_atual = max(
+                    0,
+                    int(time.time() - float(ativo_desde))
+                )
+
+                estado = (
+                    f"🟢 Conectado em {canal_atual.mention}\n"
+                    f"⏱️ Nesta call há **{formatar_tempo(tempo_atual)}**."
+                )
+
+            elif canal_atual.id in self.calls:
+
+                estado = (
+                    f"🟢 Conectado em {canal_atual.mention}\n"
+                    "A contagem desta sessão ainda não foi iniciada."
+                )
+
+            else:
+
+                estado = (
+                    f"🟢 Conectado em {canal_atual.mention}\n"
+                    "Esta não é uma call temporária deste bot."
+                )
 
             embed.add_field(
-                name="🟢 Sessão atual",
-                value=(
-                    f"Está em uma call há **{formatar_tempo(tempo_atual)}**."
-                ),
+                name="📍 Status atual",
+                value=estado,
                 inline=False
             )
 
         else:
 
             embed.add_field(
-                name="Estado",
-                value="Não está em uma call temporária monitorada.",
+                name="📍 Status atual",
+                value="⚪ Não está em nenhuma call no momento.",
                 inline=False
             )
 
@@ -1422,13 +1341,11 @@ class CallCog(commands.Cog):
             ctx.author.guild_permissions.administrator
             or ctx.author.id == MEU_ID
         ):
-
             return await ctx.send(
                 "❌ Você não tem permissão para isso."
             )
 
         if canal is None:
-
             return await ctx.send(
                 "Use: `!painelcall #canal`"
             )
@@ -1447,9 +1364,7 @@ class CallCog(commands.Cog):
         )
 
         if ctx.guild.icon:
-            embed.set_thumbnail(
-                url=ctx.guild.icon.url
-            )
+            embed.set_thumbnail(url=ctx.guild.icon.url)
 
         await canal.send(
             embed=embed,
@@ -1476,26 +1391,17 @@ class CallCog(commands.Cog):
         guild = interaction.guild
         dono = interaction.user
 
-        existente = self.call_do_dono(
-            guild,
-            dono.id
-        )
+        existente = self.call_do_dono(guild, dono.id)
 
         if existente:
             return existente, True
 
         if CATEGORIA_CALLS_ID:
-
-            categoria = guild.get_channel(
-                CATEGORIA_CALLS_ID
-            )
-
+            categoria = guild.get_channel(CATEGORIA_CALLS_ID)
         else:
-
             categoria = interaction.channel.category
 
         overwrites = {
-
             guild.me: discord.PermissionOverwrite(
                 view_channel=True,
                 connect=True,
@@ -1524,13 +1430,10 @@ class CallCog(commands.Cog):
                 membro = guild.get_member(uid)
 
                 if membro and not membro.bot:
-
-                    overwrites[membro] = (
-                        discord.PermissionOverwrite(
-                            view_channel=True,
-                            connect=True,
-                            speak=True
-                        )
+                    overwrites[membro] = discord.PermissionOverwrite(
+                        view_channel=True,
+                        connect=True,
+                        speak=True
                     )
 
         nome_canal = (
@@ -1550,24 +1453,17 @@ class CallCog(commands.Cog):
             )
 
         except (discord.Forbidden, discord.HTTPException):
-
             return None, False
 
         self.calls[canal.id] = {
-
             "dono": dono.id,
             "limite": limite,
             "privada": privada,
             "nome": nome,
-
-            "permitidos": list(
-                set([dono.id] + permitidos)
-            ),
-
+            "permitidos": list(set([dono.id] + permitidos)),
             "ordem": [],
             "vazia_desde": time.time(),
             "criada_em": time.time()
-
         }
 
         self.locks[canal.id] = asyncio.Lock()
@@ -1575,16 +1471,9 @@ class CallCog(commands.Cog):
         self.salvar()
 
         if dono.voice:
-
             try:
-
                 await dono.move_to(canal)
-
-            except (
-                discord.Forbidden,
-                discord.HTTPException
-            ):
-
+            except (discord.Forbidden, discord.HTTPException):
                 pass
 
         return canal, False
@@ -1594,17 +1483,11 @@ class CallCog(commands.Cog):
     # -------------------------------------------------
 
     @commands.Cog.listener()
-    async def on_voice_state_update(
-        self,
-        member,
-        before,
-        after
-    ):
+    async def on_voice_state_update(self, member, before, after):
 
         if before.channel == after.channel:
             return
 
-        # Saiu de uma call temporária: encerra e salva a sessão.
         if (
             before.channel
             and before.channel.id in self.calls
@@ -1613,7 +1496,6 @@ class CallCog(commands.Cog):
             self._finalizar_sessao(member.id)
 
             dados = self.calls[before.channel.id]
-
             ordem = dados.setdefault("ordem", [])
 
             if member.id in ordem:
@@ -1624,7 +1506,6 @@ class CallCog(commands.Cog):
 
             self.salvar()
 
-        # Entrou em uma call temporária: inicia a contagem.
         if (
             after.channel
             and after.channel.id in self.calls
@@ -1689,7 +1570,6 @@ class CallCog(commands.Cog):
                 if member.id not in permitidos:
 
                     try:
-
                         await member.move_to(
                             None,
                             reason="Entrada não autorizada em call privada"
@@ -1704,7 +1584,6 @@ class CallCog(commands.Cog):
                         )
 
                     except discord.HTTPException:
-
                         await self._log(
                             texto=f"⚠️ Não consegui desconectar {member.mention}."
                         )
@@ -1746,7 +1625,6 @@ class CallCog(commands.Cog):
             for pessoa in candidatos[:excesso]:
 
                 try:
-
                     await pessoa.move_to(
                         None,
                         reason=f"Limite de {limite} pessoas ultrapassado"
@@ -1763,7 +1641,6 @@ class CallCog(commands.Cog):
                     )
 
                 except discord.HTTPException:
-
                     await self._log(
                         texto=f"⚠️ Não consegui desconectar {pessoa.mention}."
                     )
@@ -1776,19 +1653,15 @@ class CallCog(commands.Cog):
 
     async def _apagar(self, canal):
 
-        # Normalmente a call só é apagada vazia. Esta verificação
-        # evita perder uma sessão caso a função seja chamada manualmente.
         for membro in list(canal.members):
             self._finalizar_sessao(membro.id)
 
         self.calls.pop(canal.id, None)
-
         self.locks.pop(canal.id, None)
 
         self.salvar()
 
         try:
-
             await canal.delete(
                 reason="Call temporária vazia"
             )
@@ -1798,7 +1671,6 @@ class CallCog(commands.Cog):
             discord.HTTPException,
             discord.NotFound
         ):
-
             pass
 
     # -------------------------------------------------
@@ -1814,7 +1686,6 @@ class CallCog(commands.Cog):
                 self._finalizar_sessao(membro.id)
 
             self.calls.pop(canal.id, None)
-
             self.locks.pop(canal.id, None)
 
             self.salvar()
@@ -1835,30 +1706,20 @@ class CallCog(commands.Cog):
             if canal is None:
 
                 self.calls.pop(cid, None)
-
                 self.locks.pop(cid, None)
 
                 self.salvar()
-
                 continue
 
             if canal.members:
-
                 dados["vazia_desde"] = None
-
                 continue
 
             if dados.get("vazia_desde") is None:
-
                 dados["vazia_desde"] = agora
-
                 continue
 
-            if (
-                agora - dados["vazia_desde"]
-                >= TEMPO_VAZIA_SEG
-            ):
-
+            if agora - dados["vazia_desde"] >= TEMPO_VAZIA_SEG:
                 await self._apagar(canal)
 
     @limpeza.before_loop
@@ -1894,7 +1755,4 @@ class CallCog(commands.Cog):
 # =====================================================
 
 async def setup(bot):
-
-    await bot.add_cog(
-        CallCog(bot)
-    )
+    await bot.add_cog(CallCog(bot))
