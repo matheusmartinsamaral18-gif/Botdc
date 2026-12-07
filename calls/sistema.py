@@ -287,6 +287,10 @@ class LimiteGerenciamentoModal(
             return
 
         # Limite normal: deixa de ser AFK.
+        # Se havia pessoas mutadas pelo modo AFK, libera todas
+        # imediatamente ao transformar a sala em uma call normal.
+        era_afk = self.cog.eh_call_afk(dados)
+
         novo_nome = (
             f"📞 {dados.get('nome')}"
             if dados.get("nome") and dados.get("nome") != "AFK"
@@ -312,6 +316,10 @@ class LimiteGerenciamentoModal(
             dados["nome"] = None
 
         self.cog.salvar()
+
+        if era_afk:
+            for membro in list(canal.members):
+                await self.cog._remover_afk(membro)
 
         await interaction.response.send_message(
             f"✅ Limite alterado para **{limite} pessoas**.",
@@ -1664,9 +1672,16 @@ class CallCog(commands.Cog):
             before.channel
             and before.channel.id in self.calls
         ):
+            dados = self.calls[before.channel.id]
+
+            # Ao sair da AFK, remove o mute e o deaf do servidor.
+            # Isso também funciona ao trocar diretamente da AFK
+            # para uma call pública ou privada normal.
+            if self.eh_call_afk(dados):
+                await self._remover_afk(member)
+
             self._finalizar_sessao(member.id)
 
-            dados = self.calls[before.channel.id]
             ordem = dados.setdefault("ordem", [])
 
             if member.id in ordem:
@@ -1817,6 +1832,36 @@ class CallCog(commands.Cog):
                 texto=(
                     f"⚠️ Ocorreu um erro ao aplicar o modo "
                     f"AFK em {member.mention}."
+                )
+            )
+
+    async def _remover_afk(self, member):
+        """Remove o mute e o deaf do servidor ao sair do modo AFK."""
+        if member.bot:
+            return
+
+        # Atualiza o estado mais recente antes de decidir o que fazer.
+        try:
+            await member.edit(
+                mute=False,
+                deafen=False,
+                reason="Saída do modo AFK: liberar áudio do participante"
+            )
+        except discord.Forbidden:
+            await self._log(
+                texto=(
+                    f"⚠️ Não consegui desmutar/reativar o áudio de "
+                    f"{member.mention} ao sair da AFK. Verifique se o bot "
+                    "tem as permissões **Mutar membros** e "
+                    "**Ensurdecer membros**, e se o cargo do bot está "
+                    "acima do cargo do participante."
+                )
+            )
+        except discord.HTTPException:
+            await self._log(
+                texto=(
+                    f"⚠️ Ocorreu um erro ao remover o mute/deaf de "
+                    f"{member.mention} ao sair da AFK."
                 )
             )
 
