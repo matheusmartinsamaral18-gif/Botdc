@@ -1,4 +1,3 @@
-
 """
 SISTEMA DE CALLS TEMPORÁRIAS
 
@@ -687,7 +686,7 @@ class GerenciarCallView(discord.ui.View):
 
         dados = cog.calls.get(canal_id, {})
         privada = dados.get("privada", False)
-        afk = dados.get("afk", False)
+        afk = cog.eh_call_afk(dados)
 
         adicionar = discord.ui.Button(
             label="Adicionar pessoas",
@@ -742,13 +741,13 @@ class GerenciarCallView(discord.ui.View):
 
         limite = (
             "Sem limite (AFK)"
-            if int(dados.get("limite", 0)) == 0
+            if cog.eh_call_afk(dados)
             else f"{dados.get('limite')} pessoas"
         )
 
         tipo = (
             "AFK pública"
-            if dados.get("afk")
+            if cog.eh_call_afk(dados)
             else "Privada" if dados.get("privada") else "Pública"
         )
 
@@ -796,7 +795,7 @@ class GerenciarCallView(discord.ui.View):
         if not resultado:
             return
 
-        if resultado[1].get("afk"):
+        if self.cog.eh_call_afk(resultado[1]):
             return await interaction.response.send_message(
                 "⚠️ A call AFK não precisa de convidados autorizados.",
                 ephemeral=True
@@ -832,7 +831,7 @@ class GerenciarCallView(discord.ui.View):
 
         canal, dados = resultado
 
-        if dados.get("afk"):
+        if self.cog.eh_call_afk(dados):
             return await interaction.response.send_message(
                 "⚠️ A call AFK é sempre pública e não exige autorização.",
                 ephemeral=True
@@ -963,7 +962,7 @@ class AdicionarPessoasView(discord.ui.View):
                 ephemeral=True
             )
 
-        if dados.get("afk"):
+        if self.cog.eh_call_afk(dados):
             return await interaction.response.send_message(
                 "⚠️ A call AFK não precisa de convidados autorizados.",
                 ephemeral=True
@@ -1062,6 +1061,26 @@ class CallCog(commands.Cog):
     # PERSISTÊNCIA DAS CALLS
     # =================================================
 
+    @staticmethod
+    def eh_call_afk(dados):
+        """
+        AFK só é reconhecida quando os três marcadores conferem.
+        Limite zero sozinho NUNCA transforma uma call normal em AFK.
+        """
+        if not isinstance(dados, dict):
+            return False
+
+        try:
+            limite = int(dados.get("limite", -1))
+        except (TypeError, ValueError):
+            return False
+
+        return (
+            dados.get("afk") is True
+            and dados.get("nome") == "AFK"
+            and limite == 0
+        )
+
     def carregar(self):
         try:
             with open(ARQUIVO, "r", encoding="utf-8") as f:
@@ -1073,8 +1092,13 @@ class CallCog(commands.Cog):
         if isinstance(bruto, dict) and "calls" in bruto:
             bruto = bruto.get("calls", {})
 
+        if not isinstance(bruto, dict):
+            self.calls = {}
+            return
+
         self.calls = {
             int(k): v for k, v in bruto.items()
+            if isinstance(v, dict)
         }
 
         for dados in self.calls.values():
@@ -1083,17 +1107,21 @@ class CallCog(commands.Cog):
             dados.setdefault("vazia_desde", time.time())
             dados.setdefault("nome", None)
             dados.setdefault("criada_em", time.time())
-            dados.setdefault(
-                "afk",
-                int(dados.get("limite", 0)) == 0
-            )
 
-            # Normaliza registros AFK antigos.
-            if dados.get("afk"):
+            # IMPORTANTE:
+            # Não deduzir AFK pelo limite. Calls normais antigas
+            # podem não ter a chave "afk" no JSON.
+            dados.setdefault("afk", False)
+
+            # Só preserva AFK quando os marcadores específicos
+            # da modalidade estiverem todos presentes.
+            if self.eh_call_afk(dados):
                 dados["limite"] = 0
                 dados["privada"] = False
                 dados["nome"] = "AFK"
                 dados["permitidos"] = [dados.get("dono")]
+            else:
+                dados["afk"] = False
 
     def salvar(self):
         try:
@@ -1624,7 +1652,7 @@ class CallCog(commands.Cog):
                 dados = self.calls[after.channel.id]
 
                 if (
-                    dados.get("afk", False)
+                    self.eh_call_afk(dados)
                     and (not after.mute or not after.deaf)
                 ):
                     await self._forcar_afk(member)
@@ -1748,7 +1776,7 @@ class CallCog(commands.Cog):
     async def _forcar_afk(self, member):
         """
         Aplica mute e deaf do servidor somente na call AFK.
-        Nunca é chamado para calls públicas ou privadas normais.
+        A checagem é feita novamente imediatamente antes do mute.
         """
 
         if member.bot or member.voice is None:
@@ -1757,8 +1785,8 @@ class CallCog(commands.Cog):
         canal = member.voice.channel
         dados = self.calls.get(canal.id)
 
-        # Verificação extra para impedir aplicação fora da AFK.
-        if not dados or not dados.get("afk", False):
+        # Trava de segurança: nome, flag e limite precisam confirmar AFK.
+        if not self.eh_call_afk(dados):
             return
 
         if member.voice.mute and member.voice.deaf:
@@ -1816,11 +1844,13 @@ class CallCog(commands.Cog):
             if member.voice.channel.id != canal.id:
                 return
 
+            eh_afk = self.eh_call_afk(dados)
+
             # AFK ignora autorização: qualquer pessoa pode entrar.
             # Somente calls privadas normais exigem autorização.
             if (
                 dados.get("privada", False)
-                and not dados.get("afk", False)
+                and not eh_afk
             ):
                 permitidos = dados.get("permitidos", [])
 
@@ -1852,8 +1882,8 @@ class CallCog(commands.Cog):
 
                     return
 
-            # Mute/deaf somente na AFK.
-            if dados.get("afk", False):
+            # Somente uma call AFK validada pode aplicar mute/deafen.
+            if eh_afk:
                 await self._forcar_afk(member)
 
             # Calls normais continuam respeitando o limite.
