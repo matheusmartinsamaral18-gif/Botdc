@@ -16,6 +16,7 @@ SISTEMA DE CALLS TEMPORÁRIAS
 - Administradores também respeitam o limite
 - Call vazia por 30 segundos -> é apagada
 - !callinfo [@usuário] -> consulta tempo acumulado
+- !liberar [@usuário] -> remove mute/deaf preso (admin)
 - Histórico individual salvo separadamente em JSON
 """
 
@@ -1048,6 +1049,12 @@ class CallCog(commands.Cog):
         self.locks = {}
         self.estatisticas = {"usuarios": {}}
 
+        # IDs de quem foi mutado/ensurdecido PELO MODO AFK.
+        # Fica salvo em disco porque o mute de servidor do Discord
+        # persiste mesmo se a pessoa sair da call, e o bot só consegue
+        # remover o mute quando a pessoa está conectada em alguma call.
+        self.afk_mutados = set()
+
     async def cog_load(self):
         self.carregar()
         self.carregar_estatisticas()
@@ -1089,6 +1096,13 @@ class CallCog(commands.Cog):
             and limite == 0
         )
 
+    def _canal_eh_afk(self, canal):
+        """True se o canal é uma call AFK temporária válida."""
+        if canal is None:
+            return False
+
+        return self.eh_call_afk(self.calls.get(canal.id))
+
     def carregar(self):
         try:
             with open(ARQUIVO, "r", encoding="utf-8") as f:
@@ -1097,8 +1111,16 @@ class CallCog(commands.Cog):
             self.calls = {}
             return
 
+        extras = []
+
         if isinstance(bruto, dict) and "calls" in bruto:
+            extras = bruto.get("afk_mutados", [])
             bruto = bruto.get("calls", {})
+
+        self.afk_mutados = {
+            int(x) for x in extras
+            if str(x).isdigit()
+        }
 
         if not isinstance(bruto, dict):
             self.calls = {}
@@ -1139,7 +1161,8 @@ class CallCog(commands.Cog):
                         "calls": {
                             str(k): v
                             for k, v in self.calls.items()
-                        }
+                        },
+                        "afk_mutados": sorted(self.afk_mutados)
                     },
                     f,
                     ensure_ascii=False,
@@ -1469,6 +1492,46 @@ class CallCog(commands.Cog):
         await ctx.send(embed=embed)
 
     # =================================================
+    # LIBERAR MUTE/DEAF PRESO
+    # =================================================
+
+    @commands.command(name="liberar", aliases=["desmutar"])
+    async def liberar(self, ctx, membro: discord.Member = None):
+        """Remove mute/deaf de servidor. Entre em uma call antes de usar."""
+        if not (
+            ctx.author.guild_permissions.administrator
+            or ctx.author.id == MEU_ID
+        ):
+            return await ctx.send(
+                "❌ Você não tem permissão para isso."
+            )
+
+        membro = membro or ctx.author
+
+        if membro.voice is None or membro.voice.channel is None:
+            return await ctx.send(
+                f"⚠️ {membro.mention} precisa estar em uma call "
+                "para eu conseguir liberar o áudio."
+            )
+
+        try:
+            await membro.edit(
+                mute=False,
+                deafen=False,
+                reason=f"Liberado manualmente por {ctx.author}"
+            )
+        except discord.HTTPException:
+            return await ctx.send(
+                "❌ Não consegui liberar. Verifique as permissões "
+                "do bot (**Mutar membros** e **Ensurdecer membros**)."
+            )
+
+        self.afk_mutados.discard(membro.id)
+        self.salvar()
+
+        await ctx.send(f"✅ Áudio de {membro.mention} liberado.")
+
+    # =================================================
     # PAINEL PRINCIPAL
     # =================================================
 
@@ -1650,6 +1713,36 @@ class CallCog(commands.Cog):
         before,
         after
     ):
+        if member.bot:
+            return
+
+        # -------------------------------------------------
+        # CORREÇÃO DO MUTE PRESO
+        #
+        # O mute de servidor do Discord continua valendo mesmo
+        # se a pessoa sair da AFK desconectando. Então:
+        #  1) ao sair de uma AFK, a pessoa é marcada como "mutada
+        #     pela AFK" (caso ainda não estivesse);
+        #  2) assim que ela estiver conectada em QUALQUER canal
+        #     que não seja AFK (call temporária comum ou canal
+        #     normal do servidor), o mute/deaf é removido.
+        # -------------------------------------------------
+        if (
+            before.channel != after.channel
+            and before.channel is not None
+            and self._canal_eh_afk(before.channel)
+        ):
+            if member.id not in self.afk_mutados:
+                self.afk_mutados.add(member.id)
+                self.salvar()
+
+        if (
+            after.channel is not None
+            and member.id in self.afk_mutados
+            and not self._canal_eh_afk(after.channel)
+        ):
+            await self._remover_afk(member)
+
         # Mudanças dentro da mesma call:
         # somente a AFK pode reaplicar mute/deaf.
         if before.channel == after.channel:
@@ -1673,12 +1766,6 @@ class CallCog(commands.Cog):
             and before.channel.id in self.calls
         ):
             dados = self.calls[before.channel.id]
-
-            # Ao sair da AFK, remove o mute e o deaf do servidor.
-            # Isso também funciona ao trocar diretamente da AFK
-            # para uma call pública ou privada normal.
-            if self.eh_call_afk(dados):
-                await self._remover_afk(member)
 
             self._finalizar_sessao(member.id)
 
@@ -1798,11 +1885,21 @@ class CallCog(commands.Cog):
             return
 
         canal = member.voice.channel
+
+        if canal is None:
+            return
+
         dados = self.calls.get(canal.id)
 
         # Trava de segurança: nome, flag e limite precisam confirmar AFK.
         if not self.eh_call_afk(dados):
             return
+
+        # Registra ANTES de editar: se algo falhar no meio do caminho,
+        # a pessoa ainda será liberada ao entrar em outra call.
+        if member.id not in self.afk_mutados:
+            self.afk_mutados.add(member.id)
+            self.salvar()
 
         if member.voice.mute and member.voice.deaf:
             return
@@ -1840,13 +1937,22 @@ class CallCog(commands.Cog):
         if member.bot:
             return
 
-        # Atualiza o estado mais recente antes de decidir o que fazer.
+        # O Discord só permite editar mute/deaf de quem está em call.
+        # Se a pessoa não estiver conectada, ela continua na lista
+        # de pendentes e será liberada quando entrar em outra call.
+        if member.voice is None or member.voice.channel is None:
+            return
+
         try:
             await member.edit(
                 mute=False,
                 deafen=False,
                 reason="Saída do modo AFK: liberar áudio do participante"
             )
+
+            self.afk_mutados.discard(member.id)
+            self.salvar()
+
         except discord.Forbidden:
             await self._log(
                 texto=(
@@ -2029,6 +2135,17 @@ class CallCog(commands.Cog):
                 )
 
         await self._reconciliar_sessoes()
+
+        # Ao iniciar o bot, libera quem ficou preso com mute da AFK
+        # e já está conectado em um canal que não é AFK.
+        for guild in self.bot.guilds:
+            for canal in guild.voice_channels:
+                if self._canal_eh_afk(canal):
+                    continue
+
+                for membro in list(canal.members):
+                    if membro.id in self.afk_mutados:
+                        await self._remover_afk(membro)
 
 
 # =====================================================
