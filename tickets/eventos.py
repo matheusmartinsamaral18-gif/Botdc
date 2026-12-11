@@ -1,5 +1,4 @@
 """Eventos de mensagem dentro dos tickets: atividade, responsável e comando .f."""
-import time
 import asyncio
 
 import discord
@@ -13,7 +12,6 @@ from tickets.dados import (
 from tickets.assumir import anunciar_assuncao
 from tickets.transcricao import fechar_ticket
 
-
 @bot.listen("on_message")
 async def ticket_on_message(message):
     if message.author.bot or message.guild is None:
@@ -24,12 +22,6 @@ async def ticket_on_message(message):
     # Se não for canal de ticket, este módulo não faz nada.
     if not dados_ticket["owner_id"]:
         return
-
-    # ----- atualiza atividade (prazo de 3 horas) -----
-    await atualizar_dados_ticket(
-        message.channel,
-        ultima_atividade=int(time.time())
-    )
 
     # ----- registra a primeira mensagem de quem abriu o ticket -----
     # Mensagens da equipe e de outros membros não contam como resposta do autor.
@@ -84,7 +76,6 @@ async def ticket_on_message(message):
             message.channel,
             message.author
         )
-
 
 async def setup(bot):
     pass
