@@ -1,0 +1,182 @@
+{
+  "canais": [
+    {
+      "id": 1567944915332235335,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 21,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944916603113543,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 22,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944918637355069,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 23,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944919409233961,
+      "name": "whitex-invasions",
+      "type": "text",
+      "position": 11,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944919983595601,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 24,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944921971949649,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 25,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944922915405894,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 26,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    },
+    {
+      "id": 1567944924043673650,
+      "name": "zyndra-raid",
+      "type": "text",
+      "position": 27,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": []
+    }
+  ],
+  "cargos": [
+    {
+      "id": 1567944929970225306,
+      "name": "ANT RAID",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 1
+    },
+    {
+      "id": 1567944927336468611,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567944926669443092,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567944926375968908,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567944926145028198,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567944925683777609,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567944924056260671,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 1
+    },
+    {
+      "id": 1567943823714160761,
+      "name": "Aiiii",
+      "color": 10038562,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 11
+    }
+  ]
+}

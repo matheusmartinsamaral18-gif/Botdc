@@ -1,0 +1,1119 @@
+{
+  "canais": [
+    {
+      "id": 1572102894071844925,
+      "name": "chat",
+      "type": "text",
+      "position": 2,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102900736458845,
+      "name": "ti7gt8gt",
+      "type": "text",
+      "position": 3,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102907522973799,
+      "name": "ubub",
+      "type": "text",
+      "position": 4,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102910886674522,
+      "name": "yvyvvy",
+      "type": "text",
+      "position": 5,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102913793335346,
+      "name": "🤖・nata-salas",
+      "type": "text",
+      "position": 6,
+      "category_id": null,
+      "topic": "Divulgação oficial da NATA SALAS.",
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [
+        {
+          "id": 1567941419371335722,
+          "is_role": true,
+          "allow": 66560,
+          "deny": 633836241602625
+        }
+      ],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    }
+  ],
+  "cargos": [
+    {
+      "id": 1568315321113124874,
+      "name": "AKATSUKI ADMIN",
+      "color": 9109504,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 1
+    },
+    {
+      "id": 1567944929970225306,
+      "name": "ANT RAID",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 2
+    },
+    {
+      "id": 1567944927336468611,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 3
+    },
+    {
+      "id": 1567944926669443092,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 4
+    },
+    {
+      "id": 1567944926375968908,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 5
+    },
+    {
+      "id": 1567944926145028198,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 6
+    },
+    {
+      "id": 1567944925683777609,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 7
+    },
+    {
+      "id": 1567944924056260671,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 8
+    },
+    {
+      "id": 1568066309692981369,
+      "name": "novo cargo",
+      "color": 0,
+      "hoist": true,
+      "mentionable": false,
+      "permissions": 1721826618638327,
+      "position": 12
+    },
+    {
+      "id": 1567943823714160761,
+      "name": "Aiiii",
+      "color": 10038562,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 13
+    }
+  ],
+  "mensagens": {
+    "1568398596699721728": {
+      "channel_id": 1568398596699721728,
+      "channel_name": "chat",
+      "updated_at": "2026-11-17T04:14:19.047380+00:00",
+      "messages": [
+        {
+          "id": 1572101793876545670,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!backup",
+          "created_at": "2026-11-17T04:11:15.899000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101835433582674,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!limpar 25",
+          "created_at": "2026-11-17T04:11:25.807000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101872766947441,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!restaurar msg deste canal",
+          "created_at": "2026-11-17T04:11:34.708000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101882435076120,
+          "author_id": 1572101202768830594,
+          "author_name": "A̷K̷A̷T̷ Security#0000",
+          "author_display_name": "A̷K̷A̷T̷ Security",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/1317cbd8ac64c98fb168df95503af478.png?size=1024",
+          "author_is_bot": true,
+          "content": "",
+          "created_at": "2026-11-17T04:11:37.013000+00:00",
+          "attachments": [],
+          "embeds": [
+            {
+              "footer": {
+                "text": "A̷K̷A̷T̷ Security"
+              },
+              "flags": 0,
+              "type": "rich",
+              "description": "```Raid iniciada, aguarde...```",
+              "title": "Servidor sendo raidado"
+            }
+          ]
+        },
+        {
+          "id": 1572101885240934411,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "..",
+          "created_at": "2026-11-17T04:11:37.682000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101891209433200,
+          "author_id": 1572101202768830594,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "Kk",
+          "created_at": "2026-11-17T04:11:39.105000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101893642002514,
+          "author_id": 1572101202768830594,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?nuke",
+          "created_at": "2026-11-17T04:11:39.685000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101895919636515,
+          "author_id": 1572101202768830594,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "Bugou",
+          "created_at": "2026-11-17T04:11:40.228000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101902026412086,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "F",
+          "created_at": "2026-11-17T04:11:41.684000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101908082991355,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Reinicia",
+          "created_at": "2026-11-17T04:11:43.128000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101914173374616,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Avisa quando for tenta dnv",
+          "created_at": "2026-11-17T04:11:44.580000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101921190449294,
+          "author_id": 1572101202768830594,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?status",
+          "created_at": "2026-11-17T04:11:46.253000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101926034612345,
+          "author_id": 1572101202768830594,
+          "author_name": "A̷K̷A̷T̷ Security#0000",
+          "author_display_name": "A̷K̷A̷T̷ Security",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/1317cbd8ac64c98fb168df95503af478.png?size=1024",
+          "author_is_bot": true,
+          "content": "",
+          "created_at": "2026-11-17T04:11:47.408000+00:00",
+          "attachments": [],
+          "embeds": [
+            {
+              "footer": {
+                "text": "A̷K̷A̷T̷ Security"
+              },
+              "thumbnail": {
+                "url": "https://cdn.discordapp.com/icons/1567941419371335722/f5b231e44c45109269bbae6d24129e4b.png?size=1024",
+                "proxy_url": "https://images-ext-1.discordapp.net/external/mncZnPTSx-I3C6-XHFOOw-Xqe8Q7-QXVQ43_0GtMaO8/%3Fsize%3D1024/https/cdn.discordapp.com/icons/1567941419371335722/f5b231e44c45109269bbae6d24129e4b.png",
+                "width": 256,
+                "height": 256,
+                "content_type": "image/png",
+                "placeholder": "GWUKDwIWlYiXeXiAfHV3Z2iG2ZBx88cJ",
+                "placeholder_version": 1,
+                "flags": 0
+              },
+              "fields": [
+                {
+                  "name": "Canais",
+                  "value": "```Total : 4\nTexto : 4\nVoz   : 0```",
+                  "inline": true
+                },
+                {
+                  "name": "Membros",
+                  "value": "```Total  : 10\nHumanos: 9\nBots   : 1```",
+                  "inline": true
+                },
+                {
+                  "name": "Cargos",
+                  "value": "```16```",
+                  "inline": true
+                }
+              ],
+              "flags": 0,
+              "color": 5177862,
+              "type": "rich",
+              "title": "Status — Raids testes"
+            }
+          ]
+        },
+        {
+          "id": 1572101933626433689,
+          "author_id": 1572101202768830594,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?raid",
+          "created_at": "2026-11-17T04:11:49.218000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101938122596383,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Peraaa",
+          "created_at": "2026-11-17T04:11:50.290000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101944061857803,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Deixa eu botar pra gravar",
+          "created_at": "2026-11-17T04:11:51.706000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101946272251928,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Pode ir",
+          "created_at": "2026-11-17T04:11:52.233000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572101952244809729,
+          "author_id": 1572101202768830594,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572101202768830594/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "For avisa parei de gravar",
+          "created_at": "2026-11-17T04:11:53.657000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102050525749371,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!limpar 5",
+          "created_at": "2026-11-17T04:12:17.089000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102090573086801,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!limpar 2",
+          "created_at": "2026-11-17T04:12:26.637000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1568398600566739028": {
+      "channel_id": 1568398600566739028,
+      "channel_name": "ti7gt8gt",
+      "updated_at": "2026-11-17T04:14:20.037277+00:00",
+      "messages": [
+        {
+          "id": 1572102392361517077,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Ajshd",
+          "created_at": "2026-11-17T04:13:38.589000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102395943723143,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Hshdh",
+          "created_at": "2026-11-17T04:13:39.443000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1568398605180604469": {
+      "channel_id": 1568398605180604469,
+      "channel_name": "ubub",
+      "updated_at": "2026-11-17T04:14:22.030160+00:00",
+      "messages": [
+        {
+          "id": 1572102411151999078,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Jdjdjd",
+          "created_at": "2026-11-17T04:13:43.069000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102416298680332,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Vdvdh",
+          "created_at": "2026-11-17T04:13:44.296000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1568398609639280741": {
+      "channel_id": 1568398609639280741,
+      "channel_name": "yvyvvy",
+      "updated_at": "2026-11-17T04:14:23.028808+00:00",
+      "messages": [
+        {
+          "id": 1572102431574196328,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Jdjdjdj",
+          "created_at": "2026-11-17T04:13:47.938000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1568717637968465960": {
+      "channel_id": 1568717637968465960,
+      "channel_name": "🤖・nata-salas",
+      "updated_at": "2026-11-17T04:14:24.037320+00:00",
+      "messages": [
+        {
+          "id": 1572102447122358454,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Kdkdkdkd",
+          "created_at": "2026-11-17T04:13:51.645000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102451266461697,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "1818",
+          "created_at": "2026-11-17T04:13:52.633000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102455041462316,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Hshsh",
+          "created_at": "2026-11-17T04:13:53.533000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102460741525605,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "Mds",
+          "created_at": "2026-11-17T04:13:54.892000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102523173601291,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!backup",
+          "created_at": "2026-11-17T04:14:09.777000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102814451237007": {
+      "channel_id": 1572102814451237007,
+      "channel_name": "testw",
+      "updated_at": "2026-11-17T04:17:13.054110+00:00",
+      "messages": [
+        {
+          "id": 1572102840380432447,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!restaurar tudo",
+          "created_at": "2026-11-17T04:15:25.405000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103264218914877,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!limpar canal todo",
+          "created_at": "2026-11-17T04:17:06.456000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572103270334201996": {
+      "channel_id": 1572103270334201996,
+      "channel_name": "testw",
+      "updated_at": "2026-11-17T04:17:33.054921+00:00",
+      "messages": [
+        {
+          "id": 1572103349874987129,
+          "author_id": 926223827590078504,
+          "author_name": "theus3968",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+          "author_is_bot": false,
+          "content": "!restaurar msg deste canal",
+          "created_at": "2026-11-17T04:17:26.878000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102894071844925": {
+      "channel_id": 1572102894071844925,
+      "channel_name": "chat",
+      "updated_at": "2026-12-14T21:27:24.472423+00:00",
+      "messages": [
+        {
+          "id": 1572102919375949925,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!backup",
+          "created_at": "2026-11-17T04:15:44.239000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102921925959711,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!limpar 25",
+          "created_at": "2026-11-17T04:15:44.847000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102924119572563,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!restaurar msg deste canal",
+          "created_at": "2026-11-17T04:15:45.370000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102926699331645,
+          "author_id": 1572102918021324800,
+          "author_name": "A̷K̷A̷T̷ Security#0000",
+          "author_display_name": "A̷K̷A̷T̷ Security",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/1317cbd8ac64c98fb168df95503af478.png?size=1024",
+          "author_is_bot": true,
+          "content": "",
+          "created_at": "2026-11-17T04:15:45.985000+00:00",
+          "attachments": [],
+          "embeds": [
+            {
+              "footer": {
+                "text": "A̷K̷A̷T̷ Security"
+              },
+              "flags": 0,
+              "type": "rich",
+              "description": "```Raid iniciada, aguarde...```",
+              "title": "Servidor sendo raidado"
+            }
+          ]
+        },
+        {
+          "id": 1572102929203208213,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "..",
+          "created_at": "2026-11-17T04:15:46.582000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102931623448600,
+          "author_id": 1572102918021324800,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "Kk",
+          "created_at": "2026-11-17T04:15:47.159000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102934903136358,
+          "author_id": 1572102918021324800,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?nuke",
+          "created_at": "2026-11-17T04:15:47.941000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102936681779253,
+          "author_id": 1572102918021324800,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "Bugou",
+          "created_at": "2026-11-17T04:15:48.365000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102943132487752,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "F",
+          "created_at": "2026-11-17T04:15:49.903000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102949147254866,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Reinicia",
+          "created_at": "2026-11-17T04:15:51.337000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102955266482289,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Avisa quando for tenta dnv",
+          "created_at": "2026-11-17T04:15:52.796000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102961319120897,
+          "author_id": 1572102918021324800,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?status",
+          "created_at": "2026-11-17T04:15:54.239000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102967220244482,
+          "author_id": 1572102918021324800,
+          "author_name": "A̷K̷A̷T̷ Security#0000",
+          "author_display_name": "A̷K̷A̷T̷ Security",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/1317cbd8ac64c98fb168df95503af478.png?size=1024",
+          "author_is_bot": true,
+          "content": "",
+          "created_at": "2026-11-17T04:15:55.646000+00:00",
+          "attachments": [],
+          "embeds": [
+            {
+              "footer": {
+                "text": "A̷K̷A̷T̷ Security"
+              },
+              "thumbnail": {
+                "url": "https://cdn.discordapp.com/icons/1567941419371335722/f5b231e44c45109269bbae6d24129e4b.png?size=1024",
+                "proxy_url": "https://images-ext-1.discordapp.net/external/mncZnPTSx-I3C6-XHFOOw-Xqe8Q7-QXVQ43_0GtMaO8/%3Fsize%3D1024/https/cdn.discordapp.com/icons/1567941419371335722/f5b231e44c45109269bbae6d24129e4b.png",
+                "width": 256,
+                "height": 256,
+                "content_type": "image/png",
+                "placeholder": "GWUKDwIWlYiXeXiAfHV3Z2iG2ZBx88cJ",
+                "placeholder_version": 1,
+                "flags": 0
+              },
+              "fields": [
+                {
+                  "name": "Canais",
+                  "value": "```Total : 4\nTexto : 4\nVoz   : 0```",
+                  "inline": true
+                },
+                {
+                  "name": "Membros",
+                  "value": "```Total  : 10\nHumanos: 9\nBots   : 1```",
+                  "inline": true
+                },
+                {
+                  "name": "Cargos",
+                  "value": "```16```",
+                  "inline": true
+                }
+              ],
+              "flags": 0,
+              "color": 5177862,
+              "type": "rich",
+              "title": "Status — Raids testes"
+            }
+          ]
+        },
+        {
+          "id": 1572102973209710644,
+          "author_id": 1572102918021324800,
+          "author_name": "GAEL ES 037 🇧🇷 💯#0000",
+          "author_display_name": "GAEL ES 037 🇧🇷 💯",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+          "author_is_bot": true,
+          "content": "?raid",
+          "created_at": "2026-11-17T04:15:57.074000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102979387924541,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Peraaa",
+          "created_at": "2026-11-17T04:15:58.547000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102985436373035,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Deixa eu botar pra gravar",
+          "created_at": "2026-11-17T04:15:59.989000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102988263067770,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Pode ir",
+          "created_at": "2026-11-17T04:16:00.663000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572102994231558276,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "For avisa parei de gravar",
+          "created_at": "2026-11-17T04:16:02.086000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103000841916489,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!limpar 5",
+          "created_at": "2026-11-17T04:16:03.662000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103003492716646,
+          "author_id": 1572102918021324800,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572102918021324800/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!limpar 2",
+          "created_at": "2026-11-17T04:16:04.294000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102900736458845": {
+      "channel_id": 1572102900736458845,
+      "channel_name": "ti7gt8gt",
+      "updated_at": "2026-12-14T21:27:25.063474+00:00",
+      "messages": [
+        {
+          "id": 1572103016268570634,
+          "author_id": 1572103011843575968,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103011843575968/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Ajshd",
+          "created_at": "2026-11-17T04:16:07.340000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103022320816171,
+          "author_id": 1572103011843575968,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103011843575968/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Hshdh",
+          "created_at": "2026-11-17T04:16:08.783000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102907522973799": {
+      "channel_id": 1572102907522973799,
+      "channel_name": "ubub",
+      "updated_at": "2026-12-14T21:27:25.575829+00:00",
+      "messages": [
+        {
+          "id": 1572103034945675335,
+          "author_id": 1572103033314345061,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103033314345061/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Jdjdjd",
+          "created_at": "2026-11-17T04:16:11.793000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103037374308394,
+          "author_id": 1572103033314345061,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103033314345061/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Vdvdh",
+          "created_at": "2026-11-17T04:16:12.372000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102910886674522": {
+      "channel_id": 1572102910886674522,
+      "channel_name": "yvyvvy",
+      "updated_at": "2026-12-14T21:27:25.989110+00:00",
+      "messages": [
+        {
+          "id": 1572103068621869117,
+          "author_id": 1572103065392382015,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103065392382015/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Jdjdjdj",
+          "created_at": "2026-11-17T04:16:19.822000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    },
+    "1572102913793335346": {
+      "channel_id": 1572102913793335346,
+      "channel_name": "🤖・nata-salas",
+      "updated_at": "2026-12-14T21:27:26.493543+00:00",
+      "messages": [
+        {
+          "id": 1572103086854512742,
+          "author_id": 1572103082446422026,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103082446422026/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Kdkdkdkd",
+          "created_at": "2026-11-17T04:16:24.169000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103089291530294,
+          "author_id": 1572103082446422026,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103082446422026/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "1818",
+          "created_at": "2026-11-17T04:16:24.750000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103094945452186,
+          "author_id": 1572103082446422026,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103082446422026/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Hshsh",
+          "created_at": "2026-11-17T04:16:26.098000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103101291175937,
+          "author_id": 1572103082446422026,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103082446422026/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "Mds",
+          "created_at": "2026-11-17T04:16:27.611000+00:00",
+          "attachments": [],
+          "embeds": []
+        },
+        {
+          "id": 1572103107293347893,
+          "author_id": 1572103082446422026,
+          "author_name": "theussyt#0000",
+          "author_display_name": "theussyt",
+          "author_avatar": "https://cdn.discordapp.com/avatars/1572103082446422026/7b2aa1c4ceef118c7c160c7cf9f008e9.png?size=1024",
+          "author_is_bot": true,
+          "content": "!backup",
+          "created_at": "2026-11-17T04:16:29.042000+00:00",
+          "attachments": [],
+          "embeds": []
+        }
+      ]
+    }
+  }
+}

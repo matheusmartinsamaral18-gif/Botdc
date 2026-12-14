@@ -1,0 +1,175 @@
+{
+    "1575692259792523365": {
+        "requester_id": 926223827590078504,
+        "status": "approved",
+        "category": "Skin de famoso",
+        "character": "Ok"
+    },
+    "1575693969122394166": {
+        "requester_id": 926223827590078504,
+        "status": "rejected",
+        "category": "Skin de famoso",
+        "character": ""
+    },
+    "1575697171234168987": {
+        "requester_id": 926223827590078504,
+        "status": "rejected",
+        "category": "Skin de arma",
+        "character": "Ak, 83828",
+        "reason": "Id errado"
+    },
+    "1575697440135446680": {
+        "requester_id": 926223827590078504,
+        "status": "approved",
+        "category": "Skin de famoso",
+        "character": "",
+        "reason": null
+    },
+    "1575698550321315892": {
+        "requester_id": 926223827590078504,
+        "status": "rejected",
+        "category": "Skin de arma",
+        "character": "Ak",
+        "reason": "Sla"
+    },
+    "1575699400020336651": {
+        "requester_id": 926223827590078504,
+        "status": "closed",
+        "category": "Skin de famoso",
+        "character": "Theussyt"
+    },
+    "1575711995343151206": {
+        "requester_id": 1515161561914671315,
+        "status": "rejected",
+        "category": "Skin normal",
+        "character": "Barbinha do velho",
+        "reason": "Já tem"
+    },
+    "1575876600728133643": {
+        "requester_id": 1534331092088127708,
+        "status": "approved",
+        "category": "Skin normal",
+        "character": "CANDELA 2.0",
+        "reason": null
+    },
+    "1576247187380244611": {
+        "requester_id": 926223827590078504,
+        "requester_name": "theussyt",
+        "status": "closed",
+        "category": "Skin normal",
+        "character": ""
+    },
+    "1577005445606809662": {
+        "requester_id": 1576616769496289444,
+        "requester_name": "Meo aura",
+        "status": "approved",
+        "category": "Skin de arma",
+        "character": "Mp40",
+        "reason": null
+    },
+    "1577226296793112627": {
+        "requester_id": 1576616769496289444,
+        "requester_name": "Meo aura",
+        "status": "closed",
+        "category": "Skin de arma",
+        "character": "MP40"
+    },
+    "1577226541136355530": {
+        "requester_id": 1576616769496289444,
+        "requester_name": "Meo aura",
+        "status": "closed",
+        "category": "Skin de arma",
+        "character": "MP40"
+    },
+    "1577226759781351594": {
+        "requester_id": 1576616769496289444,
+        "requester_name": "Meo aura",
+        "status": "approved",
+        "category": "Skin de arma",
+        "character": "MP40",
+        "reason": null
+    },
+    "1577778557277700157": {
+        "requester_id": 1411041136994160680,
+        "requester_name": "GK PRO",
+        "status": "rejected",
+        "category": "Skin de famoso",
+        "character": "Uriel",
+        "reason": "Faltou os id das roupa"
+    },
+    "1577830641158979715": {
+        "requester_id": 1472641217702527159,
+        "requester_name": "ZACK",
+        "status": "rejected",
+        "category": "Skin de arma",
+        "character": "MP40 COBRA",
+        "reason": "N tem mp40 na sala"
+    },
+    "1579018438393995279": {
+        "requester_id": 1561506059821121567,
+        "requester_name": "⋆愛 dizz⋆˚𖦹˙—ྀི♪",
+        "status": "approved",
+        "category": "Skin normal",
+        "character": "",
+        "reason": null
+    },
+    "1579018556589350913": {
+        "requester_id": 1561506059821121567,
+        "requester_name": "⋆愛 dizz⋆˚𖦹˙—ྀི♪",
+        "status": "approved",
+        "category": "Skin normal",
+        "character": "",
+        "reason": null
+    },
+    "1579991225006821571": {
+        "requester_id": 1469802000135749816,
+        "requester_name": "𖤍G4BR1EL.X7𖤍",
+        "status": "approved",
+        "category": "Skin normal",
+        "character": "",
+        "reason": null
+    },
+    "1580430848828899612": {
+        "requester_id": 926223827590078504,
+        "requester_name": "theussyt",
+        "status": "approved",
+        "category": "Skin de famoso",
+        "character": "Tejus",
+        "reason": null
+    },
+    "1581071782658445393": {
+        "requester_id": 1500680538292359268,
+        "requester_name": "Phzinffz",
+        "status": "pending",
+        "category": "Skin de famoso",
+        "character": "Nov1zada"
+    },
+    "1581159389132488706": {
+        "requester_id": 1500680538292359268,
+        "requester_name": "Phzinffz",
+        "status": "pending",
+        "category": "Skin normal",
+        "character": ""
+    },
+    "1581235557806243904": {
+        "requester_id": 1528544083365068862,
+        "requester_name": "GAEL ES 037 🇧🇷 💯",
+        "status": "pending",
+        "category": "Outra categoria",
+        "character": "Aaaaaa"
+    },
+    "1581241135899087000": {
+        "requester_id": 1528544083365068862,
+        "requester_name": "GAEL ES 037 🇧🇷 💯",
+        "status": "pending",
+        "category": "Skin normal",
+        "character": ""
+    },
+    "1581242469885026304": {
+        "requester_id": 1528544083365068862,
+        "requester_name": "GAEL ES 037 🇧🇷 💯",
+        "status": "pending",
+        "category": "Skin de arma",
+        "character": "M1014 - Shiba Fantoche"
+    }
+}

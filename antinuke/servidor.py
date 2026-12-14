@@ -35,23 +35,27 @@ async def on_webhooks_update(channel):
         return
 
     if executor and not is_protegido(guild, executor):
-        try:
-            webhooks = await channel.webhooks()
-
-            for webhook in webhooks:
-                if webhook.user and webhook.user.id == executor:
-                    await webhook.delete(
-                        reason="Anti-Nuke: webhook suspeito"
-                    )
-
-        except Exception as erro:
-            print(f"Erro removendo webhook: {erro}")
-
-        await punir(
-            guild,
-            executor,
-            "Criou webhook suspeito"
-        )
+        if registrou("webhook_create", executor, 2, 10):
+            try:
+                webhooks = await channel.webhooks()
+                for webhook in webhooks:
+                    if webhook.user and webhook.user.id == executor:
+                        await webhook.delete(reason="Anti-Nuke: criação repetida de webhooks")
+            except Exception as erro:
+                print(f"Erro removendo webhooks suspeitos: {erro}")
+            await punir(
+                guild,
+                executor,
+                "Criou webhooks repetidamente em curto intervalo"
+            )
+        else:
+            await enviar_log(
+                guild,
+                "⚠️ Webhook criado",
+                f"**Executor:** <@{executor}> (`{executor}`)\\n"
+                "**Ação:** primeira criação registrada; sem punição automática.",
+                cor=0xF1C40F
+            )
 
 
 @bot.listen("on_guild_emojis_update")
@@ -65,12 +69,12 @@ async def on_guild_emojis_update(guild, antes, depois):
         if (
             executor
             and not is_protegido(guild, executor)
-            and registrou("emoji", executor, 2, 3)
+            and registrou("emoji", executor, 2, 10)
         ):
             await punir(
                 guild,
                 executor,
-                "Deletou emojis em massa"
+                "Deletou emojis repetidamente em curto intervalo"
             )
 
 
@@ -82,11 +86,25 @@ async def on_guild_stickers_update(guild, antes, depois):
             discord.AuditLogAction.sticker_delete
         )
 
-        if executor and not is_protegido(guild, executor):
+        # Uma figurinha removida isoladamente não deve gerar banimento.
+        # Exige exclusões repetidas pelo mesmo executor em 10 segundos.
+        if (
+            executor
+            and not is_protegido(guild, executor)
+            and registrou("sticker_delete", executor, 2, 10)
+        ):
             await punir(
                 guild,
                 executor,
-                "Deletou sticker"
+                "Deletou várias figurinhas em curto intervalo"
+            )
+        elif executor and not is_protegido(guild, executor):
+            await enviar_log(
+                guild,
+                "ℹ️ Figurinha excluída",
+                f"**Executor:** <@{executor}> (`{executor}`)\n"
+                "**Ação:** exclusão isolada registrada; nenhuma punição automática.",
+                cor=0xF1C40F
             )
 
 
@@ -140,15 +158,16 @@ async def on_guild_update(antes, depois):
         "🏷️ Nome/ícone do servidor alterado",
         f"**Executor:** <@{executor}> (`{executor}`)\n"
         f"**Alterações:** {', '.join(alteracoes)}\n"
-        "**Ação:** invasor punido. A reversão é manual.",
+        "**Ação:** alteração registrada; punição automática exige repetição.",
         cor=0xE74C3C
     )
 
-    await punir(
-        depois,
-        executor,
-        "Tentou mudar nome/ícone do servidor"
-    )
+    if registrou("guild_update", executor, 2, 10):
+        await punir(
+            depois,
+            executor,
+            "Alterou nome/ícone do servidor repetidamente"
+        )
 
 
 async def setup(bot):

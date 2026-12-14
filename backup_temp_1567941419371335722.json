@@ -1,0 +1,184 @@
+{
+  "canais": [
+    {
+      "id": 1572102894071844925,
+      "name": "chat",
+      "type": "text",
+      "position": 2,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102900736458845,
+      "name": "ti7gt8gt",
+      "type": "text",
+      "position": 3,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102907522973799,
+      "name": "ubub",
+      "type": "text",
+      "position": 4,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102910886674522,
+      "name": "yvyvvy",
+      "type": "text",
+      "position": 5,
+      "category_id": null,
+      "topic": null,
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    },
+    {
+      "id": 1572102913793335346,
+      "name": "🤖・nata-salas",
+      "type": "text",
+      "position": 6,
+      "category_id": null,
+      "topic": "Divulgação oficial da NATA SALAS.",
+      "slowmode": 0,
+      "nsfw": false,
+      "bitrate": null,
+      "user_limit": null,
+      "overwrites": [
+        {
+          "id": 1567941419371335722,
+          "is_role": true,
+          "allow": 66560,
+          "deny": 633836241602625
+        }
+      ],
+      "news": false,
+      "default_auto_archive_duration": 1440,
+      "default_thread_slowmode_delay": 0
+    }
+  ],
+  "cargos": [
+    {
+      "id": 1568315321113124874,
+      "name": "AKATSUKI ADMIN",
+      "color": 9109504,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 1
+    },
+    {
+      "id": 1567944929970225306,
+      "name": "ANT RAID",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 2
+    },
+    {
+      "id": 1567944927336468611,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 3
+    },
+    {
+      "id": 1567944926669443092,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 4
+    },
+    {
+      "id": 1567944926375968908,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 5
+    },
+    {
+      "id": 1567944926145028198,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 6
+    },
+    {
+      "id": 1567944925683777609,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 7
+    },
+    {
+      "id": 1567944924056260671,
+      "name": "DONO",
+      "color": 0,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 2248473465835073,
+      "position": 8
+    },
+    {
+      "id": 1568066309692981369,
+      "name": "novo cargo",
+      "color": 0,
+      "hoist": true,
+      "mentionable": false,
+      "permissions": 1721826618638327,
+      "position": 12
+    },
+    {
+      "id": 1567943823714160761,
+      "name": "Aiiii",
+      "color": 10038562,
+      "hoist": false,
+      "mentionable": false,
+      "permissions": 8,
+      "position": 13
+    }
+  ],
+  "mensagens": {}
+}

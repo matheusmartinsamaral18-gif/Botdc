@@ -14,6 +14,8 @@ EXTENSOES = [
     # Mensagens / controle de comandos
     "moderacao.controle_comandos",
     "moderacao.mensagens",
+    "moderacao.administracao",
+    "moderacao.anti_mencoes",
 
     # Anti-Nuke
     "antinuke.membros",
@@ -34,6 +36,11 @@ EXTENSOES = [
     # Comandos gerais
     "geral.recursos",
     "geral.limpar",
+    "geral.comandos",
+    "geral.traducao",
+
+    # Catálogo de HUDs
+    "huds.catalogo",
 
     # Calls
     "calls.sistema",
@@ -60,10 +67,10 @@ async def setup_hook():
 
 @bot.event
 async def on_ready():
-    print(f"✅ ONLINE: {bot.user} | ANTI-NUKE + BACKUP DUPLO")
+    print(f"✅ ONLINE: {bot.user} | CENTRAL DE COMUNIDADE")
 
     await bot.change_presence(
-        activity=discord.Game(name="🛡️ SYSTEM PROTECTING")
+        activity=discord.Game(name="✨ Community Hub • Online")
     )
 
 

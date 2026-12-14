@@ -1,0 +1,92 @@
+{
+    "usuarios": {
+        "926223827590078504": {
+            "tempo_total": 82239,
+            "entradas": 41,
+            "ultima_sessao": 3775,
+            "ultima_entrada": 1797275619.5166483,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "513014944107593744": {
+            "tempo_total": 103983,
+            "entradas": 18,
+            "ultima_sessao": 3780,
+            "ultima_entrada": 1797275626.0144832,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "840473375956795403": {
+            "tempo_total": 406,
+            "entradas": 3,
+            "ultima_sessao": 102,
+            "ultima_entrada": 1796683489.22175,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1502739547837169875": {
+            "tempo_total": 12547,
+            "entradas": 17,
+            "ultima_sessao": 228,
+            "ultima_entrada": 1797192981.016058,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1506340310937112657": {
+            "tempo_total": 4114,
+            "entradas": 4,
+            "ultima_sessao": 2213,
+            "ultima_entrada": 1797011104.743077,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1492850106733695069": {
+            "tempo_total": 2983,
+            "entradas": 4,
+            "ultima_sessao": 112,
+            "ultima_entrada": 1797193124.017872,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1571517402796003412": {
+            "tempo_total": 165,
+            "entradas": 2,
+            "ultima_sessao": 1,
+            "ultima_entrada": 1796683227.6138113,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "610534638582104074": {
+            "tempo_total": 14719,
+            "entradas": 17,
+            "ultima_sessao": 1119,
+            "ultima_entrada": 1797124252.0183225,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1346629339881541653": {
+            "tempo_total": 3064,
+            "entradas": 2,
+            "ultima_sessao": 3018,
+            "ultima_entrada": 1797031762.0141685,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1578591337589112942": {
+            "tempo_total": 259,
+            "entradas": 2,
+            "ultima_sessao": 76,
+            "ultima_entrada": 1797217854.0305111,
+            "ativo_desde": null,
+            "canal_id": null
+        },
+        "1348052890580942940": {
+            "tempo_total": 3962,
+            "entradas": 1,
+            "ultima_sessao": 3962,
+            "ultima_entrada": 1797275626.4413397,
+            "ativo_desde": null,
+            "canal_id": null
+        }
+    }
+}

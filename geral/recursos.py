@@ -7,10 +7,10 @@ from config import bot
 @bot.command(name="recursos")
 async def recursos(ctx):
     embed = discord.Embed(
-        title="🛡️ CENTRAL DE RECURSOS",
+        title="✨ CENTRAL DE COMUNIDADE",
         description=(
-            "Um sistema desenvolvido para oferecer mais segurança, "
-            "organização e praticidade ao seu servidor Discord."
+            "Uma central completa de proteção, atendimento, moderação e ferramentas "
+            "para a comunidade do seu servidor Discord."
         ),
         color=0x5865F2
     )
@@ -83,8 +83,36 @@ async def recursos(ctx):
         inline=False
     )
 
+    embed.add_field(
+        name="🎮 Central de HUDs",
+        value=(
+            "> Catálogo com seleção individual de HUDs.\n"
+            "> Códigos, prévias e links de arquivos organizados."
+        ),
+        inline=False
+    )
+
+    embed.add_field(
+        name="🛠️ Moderação e organização",
+        value=(
+            "> Bloqueio e desbloqueio de canais.\n"
+            "> Timeout temporário com duração personalizada.\n"
+            "> Proteção contra flood de mensagens e marcações."
+        ),
+        inline=False
+    )
+
+    embed.add_field(
+        name="🌐 Tradução",
+        value=(
+            "> Tradução de mensagens recebidas para o responsável.\n"
+            "> Envio de mensagens traduzidas para outros idiomas."
+        ),
+        inline=False
+    )
+
     embed.set_footer(
-        text="Mais proteção, controle e organização. Tudo em um só bot.",
+        text="Mais recursos, controle e organização. Tudo em um só bot.",
         icon_url=bot.user.display_avatar.url
     )
 

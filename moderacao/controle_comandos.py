@@ -28,7 +28,8 @@ async def on_message(message):
     if ctx.command is None:
         return
 
-    if ctx.command.qualified_name == "recursos":
+    # Comandos públicos: recursos e consulta do próprio tempo de call.
+    if ctx.command.qualified_name in ("recursos", "callinfo"):
         await bot.invoke(ctx)
         return
 

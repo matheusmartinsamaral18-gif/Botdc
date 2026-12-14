@@ -1,1 +1,1 @@
-discord.py>=2.3.0
+discord.py>=2.3.0\ndeep-translator>=1.11.4\n

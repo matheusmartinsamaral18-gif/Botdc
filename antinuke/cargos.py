@@ -132,7 +132,12 @@ async def on_guild_role_update(antes, depois):
             cor=0xFFA500
         )
 
-        await punir(depois.guild, executor, motivo)
+        # Mudança isolada de permissões gera alerta. Elevação para ADM
+        # precisa se repetir antes de banir automaticamente.
+        if depois.permissions.administrator and not antes.permissions.administrator:
+            if registrou("role_admin_escalation", executor, 2, 10):
+                await punir(depois.guild, executor, motivo)
+        # Outras alterações de permissão ficam apenas no log.
 
 
 async def setup(bot):

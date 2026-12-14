@@ -1,0 +1,430 @@
+{
+  "1516159301436182779": {
+    "nome": "moderator-only",
+    "mensagens": [
+      {
+        "id": 1516159303126351913,
+        "autor_id": 669627189624307712,
+        "nome": "Community Updates",
+        "avatar": "https://cdn.discordapp.com/avatars/669627189624307712/a0389d52d24fdef878aca87e8d52cc2a.png?size=1024",
+        "conteudo": "This channel has been set up to receive official Discord announcements for admins and moderators of Community servers. We'll let you know about important updates, such as new moderation features or changes to your server's eligibility for Server Discovery, here.\n\nYou can change which channel these messages are sent to at any time inside Server Settings. We recommend choosing your staff channel, as some information may be sensitive to your server.\n\nThanks for choosing Discord as the place to build your community!",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-06-15T19:15:46.743000+00:00"
+      },
+      {
+        "id": 1547195243336695911,
+        "autor_id": 1541918149287477451,
+        "nome": "Dyno™ #dyno-updates",
+        "avatar": "https://cdn.discordapp.com/avatars/1541918149287477451/79ca30d50d1855a6e27e0959c83ffedd.png?size=1024",
+        "conteudo": "# <:Dyno:693639599851044874> Prefix Command Deprecation\nHey @everyone! We have an important update about Dyno's prefix commands.\n\nDyno's prefix commands are being **phased out** in the near future. This includes all default commands starting with your server's prefix (`?help`, `!help`, `$ping` etc.). In the near future, Dyno's default commands will only be available as **slash commands**. \n\nIf you aren't familiar with how they work, check out this [Discord support article](<https://support-apps.discord.com/hc/en-us/articles/26501837786775-Slash-Commands-FAQ>). But basically, just type `/` in the channel you want to use a command in and then select it. For example type `/mute`, select the Dyno command and then fill out the arguments that you want.\n## 👀 Why:\nPrefix commands work through the Privileged \"Message Content\" Intent, which requires manual approval from Discord. Dyno also uses this intent for a lot of its other core features, so upon Discord's request we have to remove prefix commands in order to align with their vision. Slash Commands have been Discord's recommended way for bots to have commands since 2021.\n## 📅 When:\nIn order to make this transition more seamless, we are going to be doing this in three phases:\n1. Starting today (**September 1st**) when you use a prefix command, there is a chance you will see a notice about this change along with a recommendation to use the relevant slash command instead. The prefix command will still go through normally during this phase.\n2. After 3 weeks (on **September 22nd**), when using a prefix command, instead of being asked to use the slash command, you will be required to do so in order to run your command. During this phase prefix commands will only respond with a prompt to run the relevant slash command.\n3. After 3 more weeks (on **October 13th**) prefix commands will stop responding entirely.\n## ⚠️ What's NOT changing:\nThe following two things are not changing, *even after* the October 13th cutoff date.\n- **Custom Commands** will still function as prefix commands only. The way the Custom Command module works is not changing at all.\n- \"Mention Commands\" will also continue to work as is (such as `@Dyno cat`, `@Dyno help ban` etc.).\n## 📝 What you need to do:\nNothing! All of Dyno's prefix commands have had slash command counterparts for many years now, so the only thing you need to do is simply type `/` in a channel, and simply find the Dyno command you want to use!\n\nWe understand that is a big change, and we thank you for you support and understanding! Don't hesitate to reach out in [our server](<https://dyno.gg/discord>) if you have any questions or concerns!\n\\- Team Dyno <:DynoHeart:710197103342780438>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-09-09T10:41:31.509000+00:00"
+      },
+      {
+        "id": 1552240974170951703,
+        "autor_id": 1528544083365068862,
+        "nome": "GAEL ES 037 🇧🇷 💯",
+        "avatar": "https://cdn.discordapp.com/avatars/1528544083365068862/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+        "conteudo": "<:emoji_11:1535761791345365023>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-09-23T08:51:27.485000+00:00"
+      },
+      {
+        "id": 1565473353484214283,
+        "autor_id": 1541918149287477451,
+        "nome": "Dyno™ #dyno-updates",
+        "avatar": "https://cdn.discordapp.com/avatars/1541918149287477451/81127eee31c492f961a8e139e6c479a6.png?size=1024",
+        "conteudo": "Hello @Updates! Historically, our [Server Listing](<https://dyno.gg/servers>) has always been one of our more popular features, but at the same time it has also been one of our most neglected features... Well, it's time for that to change!\n## Server Listing Overhaul! <:Discord:846569530922762242> \nWe have given our Server Listing page a visual redesign to make it more modern and pretty to look at, and easier to navigate! We made quite a few changes, but here are the most important highlights:\n- Server descriptions now support markdown (and newlines, finally)!\n- Servers now also have their Discord server banner shown at the top of their server card and server page. Additionally, servers with a [Standard Premium](<https://dyno.gg/premium>) subscription can set a custom banner altogether!\n## Server Voting! <a:upVote:900907444513955920> \nBut wait... there's more!\n\nAlong with the aforementioned Server Listing changes, we are also introducing a new way to make your server more noticeable among the others, instead of solely relying on our random sorting. You and your members can now vote your server using the new [**/vote**](<https://docs.dyno.gg/commands/vote>) command!\n\nEvery vote helps your server climb higher and higher up the list, making it more visible to the **thousands of users** that browse our server listing every single month. And to give every server a fair chance, votes reset monthly, so don't worry about falling behind for one month!\n\nIf you'd like to learn more, or learn how to easily list your server too, check out [this page](http://docs.dyno.gg/dashboard/server-listing)! And don't forget to go take a look at the new and improved server listing page: <https://dyno.gg/servers>!\n\n\\- Team Dyno <:DynoHeart:710197103342780438>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-10-29T21:12:12.559000+00:00"
+      }
+    ]
+  },
+  "1569546428336836638": {
+    "nome": "📢┃avisos",
+    "mensagens": []
+  },
+  "1569546388499341312": {
+    "nome": "📌┃regras",
+    "mensagens": []
+  },
+  "1569546411010171040": {
+    "nome": "🎬┃videos-e-lives",
+    "mensagens": []
+  },
+  "1569546484632780811": {
+    "nome": "📦┃links-site-e-apk",
+    "mensagens": [
+      {
+        "id": 1569554440233418872,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "📦 *APK PARA ATIVAR AS SKINS!*\n\n🔗 Link: <https://www.mediafire.com/file/89uecpwsykmm8w1/ativadorskins.apk/file>\n\n🔁 *SITE PRA POR ROUNDS*\n🔗 https://theussytdev.vercel.app\n\n\nDúvida? Abre um ticket 🎫",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T03:28:59.463000+00:00"
+      }
+    ]
+  },
+  "1569546489460433037": {
+    "nome": "❓・conectar-shizuku",
+    "mensagens": [
+      {
+        "id": 1569553050161516597,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "📱 Como conectar no Shizuku - Tutorial rápido\n\nTá perdido pra conectar? Relaxa, é facinho 👇\n\n🎥 Assista o vídeo:\n<https://youtube.com/shorts/YnhGZsEMghQ>\n\nPasso a passo resumido:\n1️⃣ Baixa o app Shizuku\n2️⃣ Abre o app e segue o vídeo\n3️⃣ Conecta e pronto, já pode usar!\n\nQualquer erro, abre um ticket em <#1569546392790237254> que a gente ajuda!",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T03:23:28.044000+00:00"
+      }
+    ]
+  },
+  "1569546392790237254": {
+    "nome": "🎟️・abrir-ticket",
+    "mensagens": [
+      {
+        "id": 1569717556690817106,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "ON",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T14:17:09.457000+00:00"
+      }
+    ]
+  },
+  "1569546398494494763": {
+    "nome": "👏┃bem-vindos",
+    "mensagens": []
+  },
+  "1569546446343249943": {
+    "nome": "🗺┃pedir-skins",
+    "mensagens": []
+  },
+  "1569546470078808192": {
+    "nome": "🛡┃system",
+    "mensagens": []
+  },
+  "1569546480115781632": {
+    "nome": "🔄┃atualizacoes-apk",
+    "mensagens": []
+  },
+  "1569546494158176337": {
+    "nome": "💻┃staff",
+    "mensagens": [
+      {
+        "id": 1569720352685424714,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "Manda teu serv <@840473375956795403> pra eu ver o bot do mapa",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T14:28:16.074000+00:00"
+      }
+    ]
+  },
+  "1569546475120238674": {
+    "nome": "🤖┃comandos",
+    "mensagens": []
+  },
+  "1569546404156674170": {
+    "nome": "💬┃chat-português",
+    "mensagens": [
+      {
+        "id": 1569566217415561328,
+        "autor_id": 610534638582104074,
+        "nome": "el_peccato",
+        "avatar": "https://cdn.discordapp.com/avatars/610534638582104074/7097e6e6a850b1fbe442fe7e861b3333.png?size=1024",
+        "conteudo": "Bom descanso",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:15:47.362000+00:00"
+      },
+      {
+        "id": 1569573739711172609,
+        "autor_id": 1484726425725566987,
+        "nome": "INTZ THZIN⁴⁴",
+        "avatar": "https://cdn.discordapp.com/avatars/1484726425725566987/bc026c666357f6a532dd1692c41c580b.png?size=1024",
+        "conteudo": "Não tá ativando menu skin",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:45:40.817000+00:00"
+      },
+      {
+        "id": 1569573767724802151,
+        "autor_id": 1484726425725566987,
+        "nome": "INTZ THZIN⁴⁴",
+        "avatar": "https://cdn.discordapp.com/avatars/1484726425725566987/bc026c666357f6a532dd1692c41c580b.png?size=1024",
+        "conteudo": "Não funciona mais ativar",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:45:47.496000+00:00"
+      },
+      {
+        "id": 1569574030250610760,
+        "autor_id": 610534638582104074,
+        "nome": "el_peccato",
+        "avatar": "https://cdn.discordapp.com/avatars/610534638582104074/7097e6e6a850b1fbe442fe7e861b3333.png?size=1024",
+        "conteudo": "Oi tudo bem maninho",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:46:50.087000+00:00"
+      },
+      {
+        "id": 1569574102870532097,
+        "autor_id": 610534638582104074,
+        "nome": "el_peccato",
+        "avatar": "https://cdn.discordapp.com/avatars/610534638582104074/7097e6e6a850b1fbe442fe7e861b3333.png?size=1024",
+        "conteudo": "O que aparece lá",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:47:07.401000+00:00"
+      },
+      {
+        "id": 1569574557805715510,
+        "autor_id": 610534638582104074,
+        "nome": "el_peccato",
+        "avatar": "https://cdn.discordapp.com/avatars/610534638582104074/7097e6e6a850b1fbe442fe7e861b3333.png?size=1024",
+        "conteudo": "?",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:48:55.866000+00:00"
+      },
+      {
+        "id": 1569588187268128876,
+        "autor_id": 1534076403182735452,
+        "nome": "Gab7 (3)",
+        "avatar": "https://cdn.discordapp.com/avatars/1534076403182735452/018a06cf561beb96c493eff4d65df903.png?size=1024",
+        "conteudo": "A mano quem raidou man",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T05:43:05.383000+00:00"
+      },
+      {
+        "id": 1569588241835892790,
+        "autor_id": 1534076403182735452,
+        "nome": "Gab7 (3)",
+        "avatar": "https://cdn.discordapp.com/avatars/1534076403182735452/018a06cf561beb96c493eff4d65df903.png?size=1024",
+        "conteudo": "@admins",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T05:43:18.393000+00:00"
+      },
+      {
+        "id": 1569588361587458168,
+        "autor_id": 1534076403182735452,
+        "nome": "Gab7 (3)",
+        "avatar": "https://cdn.discordapp.com/avatars/1534076403182735452/018a06cf561beb96c493eff4d65df903.png?size=1024",
+        "conteudo": "<@610534638582104074>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T05:43:46.944000+00:00"
+      },
+      {
+        "id": 1569588386824589348,
+        "autor_id": 1534076403182735452,
+        "nome": "Gab7 (3)",
+        "avatar": "https://cdn.discordapp.com/avatars/1534076403182735452/018a06cf561beb96c493eff4d65df903.png?size=1024",
+        "conteudo": "<@1528544083365068862>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T05:43:52.961000+00:00"
+      },
+      {
+        "id": 1569588415580606566,
+        "autor_id": 1534076403182735452,
+        "nome": "Gab7 (3)",
+        "avatar": "https://cdn.discordapp.com/avatars/1534076403182735452/018a06cf561beb96c493eff4d65df903.png?size=1024",
+        "conteudo": "Me dá ADM de volta man",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T05:43:59.817000+00:00"
+      },
+      {
+        "id": 1569630135781429361,
+        "autor_id": 1528544083365068862,
+        "nome": "GAEL ES 037 🇧🇷 💯",
+        "avatar": "https://cdn.discordapp.com/avatars/1528544083365068862/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+        "conteudo": "Theuss n deu meu vice",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T08:29:46.688000+00:00"
+      },
+      {
+        "id": 1569706054097444968,
+        "autor_id": 1501606164021117099,
+        "nome": "NET07  HS",
+        "avatar": "https://cdn.discordapp.com/avatars/1501606164021117099/abfd227e32460630e388dd8693cd7576.png?size=1024",
+        "conteudo": "o th vc atualizou o painel de skin que eu não tô conseguindo acessar",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:31:27.025000+00:00"
+      },
+      {
+        "id": 1569710939891048521,
+        "autor_id": 1429941887741071443,
+        "nome": "🍓RED XT 🍓",
+        "avatar": "https://cdn.discordapp.com/avatars/1429941887741071443/dc9242bcca13723aafc0b69cb7317fda.png?size=1024",
+        "conteudo": "Como usa esse aplicativo",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:50:51.889000+00:00"
+      },
+      {
+        "id": 1569710966369681529,
+        "autor_id": 1429941887741071443,
+        "nome": "🍓RED XT 🍓",
+        "avatar": "https://cdn.discordapp.com/avatars/1429941887741071443/dc9242bcca13723aafc0b69cb7317fda.png?size=1024",
+        "conteudo": "Para ativar skin",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:50:58.202000+00:00"
+      },
+      {
+        "id": 1569711959912222781,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "Olha <#1569546489460433037>",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:54:55.081000+00:00"
+      },
+      {
+        "id": 1569712107677548566,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "Funciona do msm jeito q o site, só n precisa mais copiar os arquivos manualmente",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:55:30.311000+00:00"
+      },
+      {
+        "id": 1569712594305159294,
+        "autor_id": 1429941887741071443,
+        "nome": "🍓RED XT 🍓",
+        "avatar": "https://cdn.discordapp.com/avatars/1429941887741071443/dc9242bcca13723aafc0b69cb7317fda.png?size=1024",
+        "conteudo": "Obrigado ficou muito mais fácil",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:57:26.332000+00:00"
+      },
+      {
+        "id": 1569712622838747272,
+        "autor_id": 1429941887741071443,
+        "nome": "🍓RED XT 🍓",
+        "avatar": "https://cdn.discordapp.com/avatars/1429941887741071443/dc9242bcca13723aafc0b69cb7317fda.png?size=1024",
+        "conteudo": "Consegui",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T13:57:33.135000+00:00"
+      },
+      {
+        "id": 1569713944124194978,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "Tmjs lenda, qualquer coisa só chamar",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T14:02:48.154000+00:00"
+      }
+    ]
+  },
+  "1569546432803774516": {
+    "nome": "💬┃chat-español",
+    "mensagens": [
+      {
+        "id": 1569563664904884295,
+        "autor_id": 1557863938337677372,
+        "nome": "Elias",
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "conteudo": "Hola",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:05:38.796000+00:00"
+      },
+      {
+        "id": 1569563721922252865,
+        "autor_id": 1528544083365068862,
+        "nome": "GAEL ES 037 🇧🇷 💯",
+        "avatar": "https://cdn.discordapp.com/avatars/1528544083365068862/4fb23a4b2c8d688a7c9e66ac5d1b8545.png?size=1024",
+        "conteudo": "Hola",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:05:52.390000+00:00"
+      },
+      {
+        "id": 1569563894702411827,
+        "autor_id": 1557863938337677372,
+        "nome": "Elias",
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "conteudo": "👍",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T04:06:33.584000+00:00"
+      }
+    ]
+  },
+  "1569546437426151455": {
+    "nome": "🌎┃chat-global",
+    "mensagens": []
+  },
+  "1569546441763061761": {
+    "nome": "📷┃midias",
+    "mensagens": []
+  },
+  "1569546499417964564": {
+    "nome": "⚡┃atualização",
+    "mensagens": []
+  },
+  "1569546451187540010": {
+    "nome": "🧩┃scripts",
+    "mensagens": []
+  },
+  "1569546455708868669": {
+    "nome": "🎯┃huds",
+    "mensagens": [
+      {
+        "id": 1569552464552661023,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "# MENU DE SKINS V1\n`##ASSET35E4A302A2FF4074B235AF807348A73D6673` \n-# CLIQUE EM CIMA PARA COPIAR \n||@everyone||",
+        "anexos": [
+          "https://cdn.discordapp.com/attachments/1569546455708868669/1569552463915130890/Screenshot-20260805-173026-Cap-Cut.jpg?ex=6af3df24&is=6af28da4&hm=c03e542c33b7ac33267532f82c11ee1908d7f967f7cab4b79f7daa789687015e&"
+        ],
+        "embeds": [],
+        "criada_em": "2026-11-10T03:21:08.424000+00:00"
+      },
+      {
+        "id": 1569553480400638115,
+        "autor_id": 926223827590078504,
+        "nome": "theussyt",
+        "avatar": "https://cdn.discordapp.com/avatars/926223827590078504/877f59644735ebbca5b98bc1ed9ed0fc.png?size=1024",
+        "conteudo": "# BLOCOS ROXOS \nNELE TEM\nCABELO✅️\nROSTO✅️\nMASCARA✅️\nCAMISA✅️\nCALÇA ✅️\nTENIS✅️\nCONJUNTOS✅️\nMOCHILA✅️\nPUNHOS✅️\nARMAS✅️\n\n\n\n`#ASSETA3060DC8327541D7B589CD96E61490E96673`\n-# CLIQUE EM CIMA PARA COPIAR",
+        "anexos": [],
+        "embeds": [],
+        "criada_em": "2026-11-10T03:25:10.621000+00:00"
+      }
+    ]
+  },
+  "1569546460389707826": {
+    "nome": "⚡┃atualização-conexão",
+    "mensagens": []
+  },
+  "1569546465632723065": {
+    "nome": "📈┃vips",
+    "mensagens": []
+  }
+}
