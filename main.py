@@ -70,7 +70,7 @@ async def on_ready():
     print(f"✅ ONLINE: {bot.user} | CENTRAL DE COMUNIDADE")
 
     await bot.change_presence(
-        activity=discord.Game(name="✨ Community Hub • Online")
+        activity=discord.Game(name="⚙️ Gerenciando o Servidor")
     )
 
 
