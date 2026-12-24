@@ -27,7 +27,6 @@ MAX_TENTATIVAS_AUDIT = 4
 
 # ---------- Tickets ----------
 TEMPO_ALERTA_TICKET = 30 * 60
-TEMPO_FECHAMENTO_INATIVIDADE_TICKET = 3 * 60 * 60
 
 # ---------- Backup de mensagens ----------
 MSG_POR_CANAL = 20
