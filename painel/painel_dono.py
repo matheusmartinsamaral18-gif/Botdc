@@ -6,7 +6,6 @@ import discord
 from config import (
     bot,
     TEMPO_ALERTA_TICKET,
-    TEMPO_FECHAMENTO_INATIVIDADE_TICKET,
 )
 from core.raid_estado import get_raid
 from backup.armazenamento import backup_bom_path, carregar_backup
@@ -138,8 +137,7 @@ def embed_status_protecao(guild):
         name="Tickets",
         value=(
             f"Alerta após {TEMPO_ALERTA_TICKET // 60} min sem resposta\n"
-            f"Fecha após {TEMPO_FECHAMENTO_INATIVIDADE_TICKET // 3600}h "
-            "de inatividade"
+            "Fechamento somente manual pela equipe"
         ),
         inline=False
     )
