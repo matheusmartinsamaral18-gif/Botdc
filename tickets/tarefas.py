@@ -1,15 +1,12 @@
-"""Tarefas automáticas dos tickets: alertas, controle da primeira mensagem e fechamento por inatividade."""
+"""Tarefas automáticas dos tickets: lembretes e alertas de atendimento."""
 import time
 import asyncio
-from datetime import timedelta
-
 import discord
 from discord.ext import tasks
 
 from config import (
     bot,
     TEMPO_ALERTA_TICKET,
-    TEMPO_FECHAMENTO_INATIVIDADE_TICKET,
 )
 from tickets.dados import (
     ler_dados_ticket,
@@ -17,7 +14,6 @@ from tickets.dados import (
     obter_responsaveis_ticket,
     limpar_estado_tickets_orfaos,
 )
-from tickets.transcricao import fechar_ticket
 
 
 async def notificar_responsaveis_ticket(canal, dados):
@@ -79,11 +75,16 @@ async def autor_ja_enviou_mensagem(canal, dados):
 @tasks.loop(minutes=1)
 async def verificar_primeira_mensagem_autor():
     """
-    Novo sistema:
-    - Após 30 minutos sem mensagem do autor, pede que ele explique o motivo.
-    - Após 1 hora sem mensagem do autor, aplica timeout de 3 dias e fecha.
+    Envia um lembrete após 30 minutos se o autor ainda não explicou
+    o motivo do ticket. O ticket permanece aberto até alguém fechá-lo
+    manualmente pela equipe.
     """
     agora = int(time.time())
+
+    try:
+        limpar_estado_tickets_orfaos()
+    except Exception as erro:
+        print(f"Erro limpando estado de tickets: {erro}")
 
     for guild in bot.guilds:
         for canal in list(guild.text_channels):
@@ -108,7 +109,7 @@ async def verificar_primeira_mensagem_autor():
                     resultado = await autor_ja_enviou_mensagem(canal, dados)
 
                     # None significa que não foi possível ler o histórico.
-                    # Nesse caso, não pune nem envia aviso por segurança.
+                    # Nesse caso, não envia o lembrete por segurança.
                     if resultado is None:
                         continue
 
@@ -123,79 +124,6 @@ async def verificar_primeira_mensagem_autor():
                 if autor_falou:
                     continue
 
-                # Após 1 hora: timeout de 3 dias e fechamento do ticket.
-                if idade_ticket >= 60 * 60:
-                    if dados.get("punicao_abertura_processada"):
-                        continue
-
-                    # Marca antes das ações para impedir repetição em outra volta do loop.
-                    await atualizar_dados_ticket(
-                        canal,
-                        punicao_abertura_processada=True
-                    )
-
-                    membro = guild.get_member(dados["owner_id"])
-                    if membro is None:
-                        try:
-                            membro = await guild.fetch_member(dados["owner_id"])
-                        except discord.NotFound:
-                            membro = None
-                        except discord.HTTPException as erro:
-                            print(f"Erro buscando autor do ticket {canal.name}: {erro}")
-                            # Não fecha sem conseguir confirmar o membro; tenta novamente.
-                            await atualizar_dados_ticket(
-                                canal,
-                                punicao_abertura_processada=False
-                            )
-                            continue
-
-                    timeout_aplicado = False
-                    erro_timeout = None
-
-                    if membro is not None:
-                        try:
-                            await membro.timeout(
-                                timedelta(days=3),
-                                reason="Abriu um ticket e não enviou nenhuma mensagem em 1 hora."
-                            )
-                            timeout_aplicado = True
-                        except (discord.Forbidden, discord.HTTPException) as erro:
-                            erro_timeout = erro
-                            print(f"Não foi possível aplicar timeout no autor do ticket {canal.name}: {erro}")
-
-                    try:
-                        if timeout_aplicado:
-                            await canal.send(
-                                content=(
-                                    f"<@{dados['owner_id']}> ⛔\n\n"
-                                    "Seu ticket foi encerrado porque você não enviou nenhuma mensagem "
-                                    "durante **1 hora** após a abertura. Foi aplicado um timeout de "
-                                    "**3 dias** por inatividade no atendimento."
-                                ),
-                                allowed_mentions=discord.AllowedMentions(users=True)
-                            )
-                        elif membro is None:
-                            await canal.send(
-                                "⛔ O ticket será encerrado porque o autor não enviou nenhuma mensagem "
-                                "durante **1 hora**. Não foi possível aplicar o timeout porque o usuário "
-                                "não está mais no servidor."
-                            )
-                        else:
-                            await canal.send(
-                                "⛔ O ticket será encerrado porque o autor não enviou nenhuma mensagem "
-                                "durante **1 hora**. Não consegui aplicar o timeout; verifique se o bot "
-                                "tem a permissão **Moderar membros** e está acima do usuário na hierarquia."
-                            )
-                    except discord.HTTPException as erro:
-                        print(f"Erro enviando aviso de encerramento por ausência de mensagem: {erro}")
-
-                    await asyncio.sleep(1)
-                    await fechar_ticket(
-                        canal,
-                        "Sistema automático (1 hora sem mensagem do autor)"
-                    )
-                    continue
-
                 # Após 30 minutos: envia um único aviso ao autor.
                 if idade_ticket >= 30 * 60 and not dados.get("aviso_abertura_enviado"):
                     try:
@@ -205,9 +133,8 @@ async def verificar_primeira_mensagem_autor():
                                 "Percebemos que você abriu este ticket, mas ainda não enviou nenhuma "
                                 "mensagem explicando o que precisa. Para que nossa equipe possa ajudar, "
                                 "conte aqui o motivo do contato.\n\n"
-                                "⏳ **Atenção:** se nenhuma mensagem for enviada até completar 1 hora "
-                                "da abertura, o ticket será encerrado automaticamente e poderá ser "
-                                "aplicado um timeout de 3 dias."
+                                "⏳ **Atenção:** o ticket permanecerá aberto até ser fechado "
+                                "manualmente por um membro da equipe."
                             ),
                             allowed_mentions=discord.AllowedMentions(users=True)
                         )
@@ -291,71 +218,8 @@ async def verificar_tickets_sem_resposta():
                 print(f"Erro verificando ticket {canal.name}: {erro}")
 
 
-@tasks.loop(minutes=1)
-async def fechar_tickets_por_inatividade():
-    """Fecha tickets que ficam 3 horas sem nenhuma nova mensagem."""
-    agora = int(time.time())
-
-    try:
-        limpar_estado_tickets_orfaos()
-    except Exception as erro:
-        print(f"Erro limpando estado de tickets: {erro}")
-
-    for guild in bot.guilds:
-        for canal in list(guild.text_channels):
-            try:
-                dados = ler_dados_ticket(canal)
-                if not dados["owner_id"]:
-                    continue
-
-                ultima_atividade = dados.get("ultima_atividade")
-
-                # Compatibilidade com tickets antigos sem o campo de última atividade.
-                if not ultima_atividade:
-                    ultima_atividade = dados.get("aberto_em")
-                    try:
-                        async for mensagem in canal.history(limit=100):
-                            if not mensagem.author.bot:
-                                ultima_atividade = int(mensagem.created_at.timestamp())
-                                break
-                    except Exception as erro:
-                        print(f"Erro lendo atividade antiga do ticket {canal.name}: {erro}")
-
-                    if ultima_atividade:
-                        await atualizar_dados_ticket(
-                            canal,
-                            ultima_atividade=ultima_atividade
-                        )
-
-                if not ultima_atividade:
-                    continue
-
-                if agora - ultima_atividade < TEMPO_FECHAMENTO_INATIVIDADE_TICKET:
-                    continue
-
-                aviso = (
-                    "⏰ Este ticket foi encerrado automaticamente após "
-                    "3 horas sem novas mensagens. A transcrição será enviada no privado."
-                )
-                try:
-                    await canal.send(aviso)
-                except Exception as erro:
-                    print(f"Erro avisando fechamento por inatividade: {erro}")
-
-                await asyncio.sleep(1)
-                await fechar_ticket(canal, "Sistema automático (3 horas de inatividade)")
-
-            except Exception as erro:
-                print(f"Erro verificando inatividade do ticket {canal.name}: {erro}")
-
-
 @verificar_primeira_mensagem_autor.before_loop
 async def antes_verificar_primeira_mensagem_autor():
-    await bot.wait_until_ready()
-
-
-@fechar_tickets_por_inatividade.before_loop
-async def antes_fechar_tickets_por_inatividade():
     await bot.wait_until_ready()
 
 
@@ -370,6 +234,3 @@ async def setup(bot):
 
     if not verificar_tickets_sem_resposta.is_running():
         verificar_tickets_sem_resposta.start()
-
-    if not fechar_tickets_por_inatividade.is_running():
-        fechar_tickets_por_inatividade.start()
